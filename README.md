@@ -70,7 +70,7 @@ The primary references for the course were:
 
 ## 🎨 Typesetting & Theme
 
-These lecture notes were typeset in LaTeX using a **custom eye-candy theme** developed by the me:
+These lecture notes were typeset in LaTeX using a custom theme **Lumina Theme** developed by me:
 
-- [Eye Candy Theme Repository](https://github.com/sohamch08/Eye-Candy-Lecture-Notes-Theme)
+- [Lumna](https://github.com/sohamch08/lumina)
 
