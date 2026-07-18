@@ -1,16 +1,16 @@
-\chapter{Red Black Tree Data Structure}
-A red-black tree is a special type of binary search tree with one extra bit of storage per node, its color which can be either red or black. Also, we keep the tree approximately balanced by enforcing some properties on the tree.
+\chapter{Red-Black Tree Data Structure}
+A Red-Black tree is a special type of binary search tree with one extra bit of storage per node, its color which can be either red or black. Also, we keep the tree approximately balanced by enforcing some properties on the tree.
 \begin{definition}{Perfect Binary Tree}{}
 	It is a Binary Tree in which every internal node has exactly two children and all leaves are at the same level.
 \end{definition}
 \begin{Lemma}{}{}
 	Every perfect binary tree with $k$ leaves has $2k-1$  nodes (i.e. $k-1$ internal nodes).
 \end{Lemma}
-\begin{definition}{Red Black Tree}{}
+\begin{definition}{Red-Black Tree}{}
 	\begin{minipage}{0.5\textwidth}
-		A red-black tree is a binary tree with the following properties:
+		A Red-Black tree is a binary tree with the following properties:
 		\begin{itemize}
-			\item Every internal node is key/NIL node. Every leaf is a ``NIL'' node.
+			\item Every internal node is a key/NIL node. Every leaf is a ``NIL'' node.
 			\item Each node (NIL and key) is colored either red or black.
 			\item  Root and NIL nodes are always black.
 			\item Any child of a red node is black.
@@ -58,19 +58,19 @@ A red-black tree is a special type of binary search tree with one extra bit of s
 						}
 				};
 		\end{tikzpicture}
-		\captionof{figure}{A Red Black Tree}
+		\captionof{figure}{A Red-Black Tree}
 		\label{fig:red-black-tree}
 	\end{minipage}
 \end{definition}
 
-We call the number of black nodes on any simple path from  but not including a node $x$ down to a leaf the \emph{black-height} of the node, denoted by $bh(x)$. We generally confine our interest to the internal nodes of a red-black tree, since they hold the key values.
+We call the number of black nodes on any simple path from  but not including a node $x$ down to a leaf the \emph{black-height} of the node, denoted by $bh(x)$. We generally confine our interest to the internal nodes of a Red-Black tree, since they hold the key values.
 \begin{Lemma}{}{}
 	A Red-Black Tree with $n$ internal nodes or key nodes has height at most $O(\log n)$.
 \end{Lemma}
 \begin{proof}
-	We will first show that for any subtree rooted at node $x$ contains at least $2^{bh(x)}-1$ internal nodes. We will show this using induction on the height of the tree. For the base case let height of $x$ is $1$. Then $x$ must be a leaf. Therefore, the subtree rooted at $x$ has at least $bh(x)=1$. Hence, $2^{bh(x)}-1=2^1-1=1$  nodes which is true. For inductive step let $x$ has height greater than $1$, and it is an internal node of the R-B Tree. Now $x$ has two children. Hence, each child has black-height either $bh(x)$ or $bh(x)-1$. By inductive hypothesis, the subtrees rooted at the children of $x$ have at least $2^{bh(x)-1}-1$ internal nodes. Thus, subtree rooted at $x$ has at least $2^{bh(x)-1}-1+2^{bh(x)-1}-1+1=2^{bh(x)}-1$ internal nodes.
+	We will first show that for any subtree rooted at node $x$ contains at least $2^{bh(x)}-1$ internal nodes. We will show this using induction on the height of the tree. For the base case let height of $x$ is $1$. Then $x$ must be a leaf. Therefore, the subtree rooted at $x$ has at least $bh(x)=1$. Hence, $2^{bh(x)}-1=2^1-1=1$  nodes which is true. For inductive step let $x$ have height greater than $1$, and it is an internal node of the Red-Black Tree. Now $x$ has two children. Hence, each child has black-height either $bh(x)$ or $bh(x)-1$. By inductive hypothesis, the subtrees rooted at the children of $x$ have at least $2^{bh(x)-1}-1$ internal nodes. Thus, subtree rooted at $x$ has at least $2^{bh(x)-1}-1+2^{bh(x)-1}-1+1=2^{bh(x)}-1$ internal nodes.
 
-	Now if the R-B tree has height $h$. Then any path from the root to a leaf at least half the nodes including the root must be black. So $bh(\emph{root})\geq \frac{h}2$. Thus, $n\geq 2^{\frac{h}2}-1\implies h\leq 2\log(n+1)$. Hence, we have the lemma.
+	Now if the Red-Black tree has height $h$. Then on any path from the root to a leaf, at least half the nodes, including the root, must be black. So $bh(\emph{root})\geq \frac{h}2$. Thus, $n\geq 2^{\frac{h}2}-1\implies h\leq 2\log(n+1)$. Hence, we have the lemma.
 \end{proof}
 \nt{
 	\begin{minipage}{0.3\textwidth}
@@ -94,13 +94,13 @@ We call the number of black nodes on any simple path from  but not including a n
 		\end{tikzpicture}
 	\end{minipage}\hfill
 	\begin{minipage}{0.69\textwidth}
-		Not all trees can be colored in a way that satisfies the properties of a red-black tree. Consider the following tree:\parinn
+		Not all trees can be colored in a way that satisfies the properties of a Red-Black tree. Consider the following tree:\parinn
 
-		In this example the root has to be black. The other two internal nodes can not be black since otherwise the path from the leaf of the root to root has only 2 black nodes but in the path from bottom most leaf to root will have 3. Then those two internal nodes has to be red. But that violates the property that a red node can not have a red child. Hence, this tree can not be colored in a way that satisfies the properties of a red-black tree.
+		In this example the root has to be black. The other two internal nodes can not be black since otherwise the path from the leaf of the root to root has only 2 black nodes but in the path from bottom most leaf to root will have 3. Then those two internal nodes has to be red. But that violates the property that a red node can not have a red child. Hence, this tree can not be colored in a way that satisfies the properties of a Red-Black tree.
 	\end{minipage}
 }
 
-Since by the lemma the R-B tree has height at most $O(\log n)$ and it is a binary search tree we can perform search of a node using \textsc{Find} in $O(\log n)$ time. So now we will focus on the insertion and deletion operations in a red-black tree.  To insert or delete a node in a red-black tree we will do  rotations to balance the tree again. So first we will visit rotations.
+Since by the lemma the Red-Black tree has height at most $O(\log n)$ and it is a binary search tree we can perform search of a node using \textsc{Find} in $O(\log n)$ time. So now we will focus on the insertion and deletion operations in a Red-Black tree.  To insert or delete a node in a Red-Black tree we will do  rotations to balance the tree again. So first we will visit rotations.
 \section{Rotation}
 A rotation is a local operation that changes the structure of a binary tree without violating the binary search tree property. There are two types of rotations: left rotation and right rotation.
 
@@ -203,9 +203,9 @@ When we do a left rotation on a node we assume that its right child is not NIL. 
 
 Both \textsc{Left-Rotate} and \textsc{Right-Rotate} take $O(1)$ time. Only some constantly many pointers are changed by rotation all other attributes in a node remain the same.
 \section{Insertion}
-We will now describe how to insert a node in a red-black tree in $O(\log n)$ time. We will insert the node in the tree in place of a leaf replacing a NIL node. After that we will color the node red. Let the node added is $v$. We define the attribute \emph{uncle} which is basically sibling of the parent. Now two cases can happen:
+We will now describe how to insert a node in a Red-Black tree in $O(\log n)$ time. We will insert the node in the tree in place of a leaf replacing a NIL node. After that we will color the node red. Let the node added is $v$. We define the attribute \emph{uncle} which is basically sibling of the parent. Now two cases can happen:
 \begin{enumerate}[label=Case \Roman*:, leftmargin=*]
-	\item $v.\emph{uncle}.color=$ Red: Then $v.\emph{parent}.\emph{parent}$  is black. In this case we can recolor $v.\emph{parent}.\emph{parent}$ to red and both $v.\emph{parent}$ and $v.\emph{uncle}$ to be black. This will preserve the number of black nodes in any simple path from root to any leaf.
+	\item $v.\emph{uncle}.\emph{color}=$ Red: Then $v.\emph{parent}.\emph{parent}$  is black. In this case we can recolor $v.\emph{parent}.\emph{parent}$ to red and both $v.\emph{parent}$ and $v.\emph{uncle}$ to be black. This will preserve the number of black nodes in any simple path from root to any leaf.
 	      \begin{figure}[!h]
 		      \centering
 		      \begin{tikzpicture}[
@@ -341,7 +341,7 @@ We will now describe how to insert a node in a red-black tree in $O(\log n)$ tim
 	      \end{figure}
 	      The color of $v.\emph{parent}.\emph{parent}$  and the color of $v.\emph{parent}$ will be red. The color of $v$ will be recolored black. This will preserve the number of black nodes in any simple path from root to any leaf. And this case now stabilizes the tree, and we can stop the process.
 \end{enumerate}
-So analyzing the insertion process we can insert a node in a red-black tree and using the two cases we can recolor the nodes the balance the tree.\parinf
+So analyzing the insertion process we can insert a node in a Red-Black tree and using the two cases we can recolor the nodes the balance the tree.\parinf
 
 \begin{minipage}{0.46\textwidth}
 	\begin{algorithm}[H]
@@ -399,9 +399,9 @@ So analyzing the insertion process we can insert a node in a red-black tree and 
 \end{minipage}
 \parinn
 
-Since the Case I can happen at most $O(\log n)$ times as each use of Case I increase the height by $2$, the while loop can run at most $O(\log n)$ times. Therefore, insertion of a node in a red-black tree takes $O(\log n)$ time.
+Since the Case I can happen at most $O(\log n)$ times as each use of Case I increase the height by $2$, the while loop can run at most $O(\log n)$ times. Therefore, insertion of a node in a Red-Black tree takes $O(\log n)$ time.
 \section{Deletion}
-Like insertion, deletion of a node involves recoloring and rotations to maintain the properties of a red-black tree. Here we will use a notion of double-black color. In the deletion we will use something called in-order traversal of the binary tree and use successor and predecessor of a node in the traversal. \begin{Definition}{In-Order Traversal}{}
+Like insertion, deletion of a node involves recoloring and rotations to maintain the properties of a Red-Black tree. Here we will use a notion of double-black color. In the deletion we will use something called in-order traversal of the binary tree and use successor and predecessor of a node in the traversal. \begin{Definition}{In-Order Traversal}{}
 	In-Order Traversal of a binary tree is a traversal where:\begin{itemize}
 		\item Recursively traverse the current node left subtree.
 		\item Visit the current node.
@@ -416,7 +416,7 @@ To delete a node $x$ we will replace its \emph{key} by the key of its in-order s
 \nt{$y$ is either a non-NIL leaf or has exactly one child.}
 
 \begin{enumerate}
-	\item $y$ has a child then child must be colored red since otherwise the NIL child of $y$ and any NIL node in the subtree rooted at child of $y$ will have different black-height. Therefore, $y$ must be colored black. Hence, we replace $y$ by its child and color it black.
+	\item If $y$ has a child then the child must be colored red since otherwise the NIL child of $y$ and any NIL node in the subtree rooted at child of $y$ will have different black-height. Therefore, $y$ must be colored black. Hence, we replace $y$ by its child and color it black.
 	\item $y$ is a non-NIL leaf and its colored red. Then we can simply remove $y$ from the tree.
 \end{enumerate}
 So the only case remained to analyze is when $y$ is a non-NIL leaf and colored black. Now the situation is complicated since removing $y$ would create black-height imbalance in the tree.
@@ -428,7 +428,7 @@ So we replace $y$ with a NIL node and color it \emph{double-black} which  will b
 	\item $y.\emph{left-nephew}$ and  $y.\emph{right-nephew}$ to denote the left and right child of $y.\emph{sibling}$.
 \end{itemize} We will use the following cases to resolve the double-black color:
 \begin{enumerate}[label=Case \Roman*:, leftmargin=*]
-	\item  $y.\emph{sibling},y.\emph{parent},y.\emph{left-nephew},y.\emph{right-nephew}$ are all Black. In this case we can make $y.\emph{parent}$ the double black instead of $y$ and recolor the $y$ has black node and sibling of $y$ red color.
+	\item  $y.\emph{sibling},y.\emph{parent},y.\emph{left-nephew},y.\emph{right-nephew}$ are all Black. In this case we can make $y.\emph{parent}$ the double-black instead of $y$, and recolor $y$ as a black node and the sibling of $y$ red.
 	      \begin{figure}[!h]
 		      \centering
 		      \begin{tikzpicture}[level distance=1cm,
@@ -825,4 +825,4 @@ So we replace $y$ with a NIL node and color it \emph{double-black} which  will b
 		      \end{tikzpicture}
 	      \end{figure}Then we switch the colors of $y.\emph{parent}$ and $y.\emph{sibling}$ i.e. we color $y.\emph{parent}$ to red and $y.\emph{sibling}$ to black. Now we have the sibling of $y$ has color black. So we are now in one of the Case I-IV. So we can follow the suitable case to resolve.
 \end{enumerate}
-This completes the description of the deletion process in a red-black tree. Now notice every time we are pushing the double-black color up the tree, or we are stopping. Hence, it only takes $O(\log n)$ time to resolve the double-black color. So the deletion process in a red-black tree takes $O(\log n)$ time.
+This completes the description of the deletion process in a Red-Black tree. Now notice every time we are pushing the double-black color up the tree, or we are stopping. Hence, it only takes $O(\log n)$ time to resolve the double-black color. So the deletion process in a Red-Black tree takes $O(\log n)$ time.
