@@ -10,7 +10,7 @@ In this chapter we will study some approximation algorithms using linear program
 		Function $c:\mcS\to\bbZ_0$}
 	\problemquestion{Given $\mcU,\mcS$ and the function $c$ find $T\subseteq [m]$ such that $\bigcup\limits_{i\in T}S_i=\mcU$ to minimize the total cost $c(T)=\sum\limits_{i\in T}c(S_i)$ }
 \end{algoprob}
-Since the special case of Set Cover is basically the Vertex Cover problem we discussed earlier, we know that Set Cover is $\mathsf{NP}$-hard. We will discuss \textsc{NP}-hardness in the next chapter. 
+Since the special case of Set Cover is basically the Vertex Cover problem we discussed earlier, we know that Set Cover is $\mathsf{NP}$-hard. We will discuss \textsf{NP}-hardness in the next chapter.
 \begin{Theorem}{}{}
 	Set Cover is $\mathsf{NP}$-hard.
 \end{Theorem}
@@ -22,7 +22,7 @@ Since we are going to find approximate solutions using LP let's first write the 
 \end{mini*}
 
 \subsection{Frequency \texorpdfstring{$f$}{f}-Approximation Algorithm}
-Let for any element $u\in\mcU$, $f_u$ is the frequency of the element $u$ in $\mcS$ i.e. $f_u=|\{S\in\mcS\colon u\in S\}|$. Then let $f=\max\{f_u\colon u\in \mcU\}$. Then we want to find a $f$-approximation algorithm for set cover.
+Let for any element $u\in\mcU$, $f_u$ is the frequency of the element $u$ in $\mcS$ i.e. $f_u=|\{S\in\mcS\colon u\in S\}|$. Then let $f=\max\{f_u\colon u\in \mcU\}$. Then we want to find an $f$-approximation algorithm for set cover.
 \begin{question}{}{}
 	For vertex cover what is $f$?
 \end{question}
@@ -34,7 +34,7 @@ For all $e\in E$ we have $f_e=2$ since the elements of universe corresponds to t
 	\Begin{
 		$T\longleftarrow\emptyset$\;
 		$\hat{x}\longleftarrow 0^{|\mcS|}$\;
-		Let $x^*$ is the optimal solution of the LP for Set Cover problem\;
+		Let $x^*$ be the optimal solution of the LP for Set Cover problem\;
 		\For{$S_i\in \mcS$}{
 			\If{$x^*_{S_i}\geq \frac1f$}{
 				$T\longleftarrow T\cup\{i\}$\;
@@ -49,7 +49,7 @@ For all $e\in E$ we have $f_e=2$ since the elements of universe corresponds to t
 	$\hat{x}$ is a feasible solution.
 \end{lemma}
 \begin{proof}
-	For all $e\in \mcU$ there are at most $f$ sets containing $e$. Thus, at most $f$ terms in the summation in $LHS$ of the first constraint for each $e\in \mcU$ Thus in $x^*$ at least one such term is $\geq \frac1f$.
+	For all $e\in \mcU$ there are at most $f$ sets containing $e$. Thus, at most $f$ terms in the summation in $LHS$ of the first constraint for each $e\in \mcU$. Thus in $x^*$ at least one such term is $\geq \frac1f$.
 \end{proof}
 \begin{lemma}{}{}
 	$\sum\limits_{S\in \mcS}c(S)\hat{x}_S\leq f\cdot \sum\limits_{S\in\mcS}c(S)x^*_S$
@@ -58,7 +58,7 @@ For all $e\in E$ we have $f_e=2$ since the elements of universe corresponds to t
 	In $\hat{x}$ if $\hat{x}_S=1$ that means $x^*_S\geq \frac1f$. Therefore, we have the lemma.
 \end{proof}
 
-Hence, with this algorithm we can get a $f$-approximation for Set Cover problem. In the next subsection we will see a new way of getting the same approximation ratio.
+Hence, with this algorithm we can get an $f$-approximation for Set Cover problem. In the next subsection we will see a new way of getting the same approximation ratio.
 
 \subsection{Frequency \texorpdfstring{$f$}{f}-Approximation Algorithm through Dual Fitting}
 First let's write the dual of the LP for Set Cover problem:
@@ -125,7 +125,7 @@ To show a $f$-approximation algorithm for set cover we will first find  feasible
     \caption{Dual Fitting Algorithm for Set Cover}
 \end{algorithm}
 
-From $C$ we con construct $x$ by $x_S=1$ if $S\in C$ and otherwise $x_S=0$ for all $S\notin C$. Now we have the observations:
+From $C$ we can construct $x$ by $x_S=1$ if $S\in C$ and otherwise $x_S=0$ for all $S\notin C$. Now we have the observations:
 \begin{observation*}After the algorithm terminates we have:
     \begin{enumerate}
         \item At the beginning of the loop if $u\in\mcU$, $y_u=0$.
@@ -157,7 +157,7 @@ From $C$ we con construct $x$ by $x_S=1$ if $S\in C$ and otherwise $x_S=0$ for a
 Therefore, by \hyperref[th:relaxed-cs]{Relaxed Complementary Slackness} $C$ is an $f$-approximate solution for the set cover problem. But $f$-approximation is not good enough since one element can be in too many sets, and then it doesn't give a good approximation. In the next subsection we will show how to get a better approximation ratio.
 
 
-\subsection{\texorpdfstring{$O(n\log n)$}{O(nlogn)}-Approximation Algorithm through Randomized Rounding}
+\subsection{\texorpdfstring{$O(\log n)$}{O(logn)}-Approximation Algorithm through Randomized Rounding}
 Here we will show a randomized algorithm to get better approximation ratio. The idea is to use the LP we constructed earlier and then randomly select the sets with probability proportional to the value of the corresponding variable in the LP. This is known as randomized rounding.
 
 \begin{algorithm}\DontPrintSemicolon
@@ -165,13 +165,13 @@ Here we will show a randomized algorithm to get better approximation ratio. The 
 	\KwOut{$T\subseteq [m]$ such that $\bigcup\limits_{i\in T}S_i=\mcU$ and $\sum\limits_{i\in T}c(S_i)$ is minimized}
 	\Begin{
 		$\hat{x}\longleftarrow 0^{|\mcS|}$\;
-		Let $x^*$ is the optimal solution of the LP for Set Cover problem\;
+		Let $x^*$ be the optimal solution of the LP for Set Cover problem\;
 		\For{$S\in \mcS$}{
 			Set $\hat{x}_S\longleftarrow 1$ with probability $x^*_S$.
 		}
 		\Return{$\hat{x}$}
 	}
-	\caption{$O(n\log n)$-Approximate Algorithm}
+	\caption{$O(\log n)$-Approximate Algorithm}
 \end{algorithm}\parinf
 
 From the construction of $\hat{x}$ we have $\bbE\lt[\sum\limits_{S\in\mcS}c(S)\hat{x}_S\rt]=\sum\limits_{S\in\mcS}c(S)x^*_S$. Now suppose we fixed an element $u\in\mcU$. Then $$\bbP[u \text{ is not covered}]=\prod\limits_{S:u\in S}\bbP[S\text{ is not selected}]=\prod\limits_{S:u\in S}(1-x^*_S)\leq \prod_{S:u\in S}e^{-x^*_S}=\exp\lt[-\sum\limits_{S:u\in S}x^*_S\rt]\leq e^{-1}$$Hence to reduce the probability of not covering an element of $\mcU$ we repeat the algorithm multiple times. Hence, we have the updated algorithm:
@@ -179,7 +179,7 @@ From the construction of $\hat{x}$ we have $\bbE\lt[\sum\limits_{S\in\mcS}c(S)\h
 	\KwIn{$\mcU,\mcS,c$}
 	\KwOut{$T\subseteq [m]$ such that $\bigcup\limits_{i\in T}S_i=\mcU$ and $\sum\limits_{i\in T}c(S_i)$ is minimized}
 	\Begin{
-		Let $x^*$ is the optimal solution of the LP for Set Cover problem\;
+		Let $x^*$ be the optimal solution of the LP for Set Cover problem\;
 		\For{$i\in [2\log n]$}{
 			$C_i\longleftarrow\emptyset$\;
 			\For{$S\in \mcS$}{
@@ -189,7 +189,7 @@ From the construction of $\hat{x}$ we have $\bbE\lt[\sum\limits_{S\in\mcS}c(S)\h
 		$C\longleftarrow\bigcup\limits_{i=1}^{2\log n}C_i$\;
 		\Return{$C$}
 	}
-	\caption{$O(n\log n)$-Approximate Algorithm}
+	\caption{$O(\log n)$-Approximate Algorithm}
 \end{algorithm}\parinn
 
 Again now we fix an element $u\in \mcU$. Now we will calculate the probability that $u$ is not covered in the union of all $C_i$'s. $$\bbP[u \text{ is not covered by }C]=\bbP[u \text{ is not covered by }C_i\text{ for all }i\in [2\log n]]\leq e^{-2\log n}=\frac{1}{n^2}$$
@@ -210,8 +210,8 @@ $$\bbP\lt[C\text{ is not a set cover OR cost of C}\geq 6\log n\sum\limits_{S\in\
 
 		$\mcJ$: Set of $n$ jobs
         
-        $P\in\bbN^{m\times n}$: Matrix where $P_{ij}$ is the time taken by machine $i$ to complete job $j$.}
-	\problemquestion{Given a set of machines $M$, set of jobs $\mcJ$ and the matrix of time taken by $i^{th}$ machine to complete $j^{th}$ job find an assignment $\sg:\mcJ\to \mcM$ of jobs to machines to minimize the  makespan $S_{\sg}=\max\{l_i\colon i\in \mcM\}$ where $l_i=\sum\limits_{j:\sg(j)=i}P_{ij}$ i.e. time taken by machine $i$ to complete all jobs assigned by $\sg$}
+        $P\in\bbZ_0^{m\times n}$: Matrix where $P_{ij}$ is the time taken by machine $i$ to complete job $j$.}
+	\problemquestion{Given a set of machines $\mcM$, set of jobs $\mcJ$ and the matrix of time taken by $i^{th}$ machine to complete $j^{th}$ job find an assignment $\sg:\mcJ\to \mcM$ of jobs to machines to minimize the  makespan $S_{\sg}=\max\{l_i\colon i\in \mcM\}$ where $l_i=\sum\limits_{j:\sg(j)=i}P_{ij}$ i.e. time taken by machine $i$ to complete all jobs assigned by $\sg$}
 \end{algoprob} 
 \begin{Theorem}{}{}
     Makespan problem is weakly $\mathsf{NP}$-hard by reduction from subset-sum.
@@ -227,7 +227,7 @@ We'll use the variable $x_{ij}$ as an indicator for $j^{th}$ job assigned to $i^
 \begin{mini*}
     {}{T}{}{}
     \addConstraint{\sum_{i\in \mcM}x_{ij} }{\geq 1}{\quad\forall\ j\in \mcJ}
-    \addConstraint{\sum_{j\in\mcJ}P_{ij}x_j}{\leq T}{\quad\forall\ i\in \mcM}
+    \addConstraint{\sum_{j\in\mcJ}P_{ij}x_{ij}}{\leq T}{\quad\forall\ i\in \mcM}
     \addConstraint{x_{ij}}{\geq 0}{\quad\forall \ i\in\mcM,j\in\mcJ}
 \end{mini*} 
 So here the first constrain basically says that every job assigned to some machine. The second constraint says that for every machine the total time taken by the machine to complete the jobs should be at most the makespan where $T$ denotes the makespan. But this LP is not good enough. Consider the following example where there is only one job and $P_{i1}=m$ then $\operatorname{OPT}_{LP}=1$ by setting $x_{i1}=\frac1m$ where as actually the optimal makespan is $m$. Hence this LP will not work. We have to strengthen the LP.
@@ -237,7 +237,7 @@ So now assume we already know the optimal makespan $T$. Then if any $P_{ij}>T$ t
 \begin{mini*}
     {}{0}{}{}
     \addConstraint{\sum_{i\in \mcM}x_{ij} }{\geq 1}{\quad\forall\ j\in \mcJ}
-    \addConstraint{\sum_{j\in\mcJ}P_{ij}x_j}{\leq T}{\quad\forall\ i\in \mcM}
+    \addConstraint{\sum_{j\in\mcJ}P_{ij}x_{ij}}{\leq T}{\quad\forall\ i\in \mcM}
     \addConstraint{x_{ij}}{\geq 0}{\quad\forall \ i\in\mcM,j\in\mcJ}
 	\addConstraint{x_{ij}}{=0}{\quad \text{If }P_{ij}>T,\ \forall\ i\in \mcM\ j\in\mcJ}
 \end{mini*} 
@@ -246,7 +246,7 @@ This basically checks the feasibility for a specific $T$. Hence, now we can do a
 	By binary search $O(\log n)$ round we can find the smallest $T$ such that $LP(T)$ is feasible.
 \end{Theorem}
 
-Now suppose we have the smallest feasible time. Let's call this $\hat{T}$. Then $\hat{T}\leq \operatorname{OPT}_I$. Let $\tdx$ is the basic feasible solution for $\hat{T}$. We will now show a polynomial time algorithm to obtain an integral assignment with makespan $=2\hat{T}$.
+Now suppose we have the smallest feasible time. Let's call this $\hat{T}$. Then $\hat{T}\leq \operatorname{OPT}_I$. Let $\tdx$ be the basic feasible solution for $\hat{T}$. We will now show a polynomial time algorithm to obtain an integral assignment with makespan $=2\hat{T}$.
 
 \subsection{Rounding to Get \texorpdfstring{$2$}{2}-Approximate Solution}
 Now we have the smallest feasible time $\hat{T}$ and the basic feasible solution for that $\tdx$ which is also an extreme point. Now we can think $\tdx$ as a weighted bipartite graph between $\mcJ$ and $\mcM$ with fractional weights i.e. one job assigned to multiple machines fractionally. Let the graph is $G=(L\sqcup R,E)$ where $e=(i,j)\in E$, if $\tdx_{ij}>0$ with $w(i,j)=\tdx_{ij}$. Hence, we also have for all $(i,j)\in E$, $\tdx_{ij}\leq \hat{T}$. 
@@ -262,7 +262,7 @@ Now we have the smallest feasible time $\hat{T}$ and the basic feasible solution
 \begin{proof}
 	In the graph $G$, as we showed earlier at most $m+n$ constraints of the type $x_{ij}\geq 0$ are not tight i.e.  at most $m+n$ many $\tdx_{ij}$ are not zero. Hence $$\#\text{edges}=|\{\tdx_{ij}\mid \tdx_{ij}>0\}|\leq m+n=\#\text{vertices}$$
 
-	Suppose $C$ is a connected component. Let $\mcJ_C$, $\mcM_C$ be the jobs and machines of $C$ and $\tdx|_C$ is $\tdx$ restricted to $C$. Then $\tdx|_C$ is a basic feasible solution for the instance restricted to $\mcM_C$, $\mcJ_C$ with $\hat{T}$ being a feasible time. If $\tdx|_C$ was not feasible for $\mcM_C$ and $\mcJ_C$ then there exists $y_C$ and $z_C$ with $y_C\neq z_C$ such that $x|_C=\lm y_C+(1-\lm)z_C$ where $\lm\in(0,1)$. Then $$\tdx=\lm\lt(y_C,\tdx|_{\ovC}\rt)+(1-\lm)\lt(z_C,\tdx|_{\ovC}\rt)$$ Then $\tdx$ can not be an extreme point. And therefore by the same logic as above we have in the connected component $\#\text{edges}\leq \#\text{vertices}$. Since $C$ is arbitrary connected component this is true for every connected component.
+	Suppose $C$ is a connected component. Let $\mcJ_C$, $\mcM_C$ be the jobs and machines of $C$ and $\tdx|_C$ is $\tdx$ restricted to $C$. Then $\tdx|_C$ is a basic feasible solution for the instance restricted to $\mcM_C$, $\mcJ_C$ with $\hat{T}$ being a feasible time. If $\tdx|_C$ was not feasible for $\mcM_C$ and $\mcJ_C$ then there exists $y_C$ and $z_C$ with $y_C\neq z_C$ such that $\tdx|_C=\lm y_C+(1-\lm)z_C$ where $\lm\in(0,1)$. Then $$\tdx=\lm\lt(y_C,\tdx|_{\ovC}\rt)+(1-\lm)\lt(z_C,\tdx|_{\ovC}\rt)$$ Then $\tdx$ can not be an extreme point. And therefore by the same logic as above we have in the connected component $\#\text{edges}\leq \#\text{vertices}$. Since $C$ is arbitrary connected component this is true for every connected component.
 \end{proof}
  
 Now we create a feasible solution $\hat{x}$ for $2\hat{T}$. We first initiate $\hat{x}$ setting all $0$'s. We fix a connected component $C$ in $G$. Furthermore, we call a vertex in $\mcJ_C\cup \mcM_C$ leaf if it has degree $1$. If for any job $j\in \mcJ_C$ it is assigned integrally in $\tdx|_C$ then $j$ is a leaf. So we remove the node $j$ and assign the job to the machine $i\in \mcM_C$, $j$ is connected to.  This also removes the edge incident on $j$. 
@@ -281,7 +281,7 @@ So we have the following final algorithm:
 \KwOut{$\sg:\mcJ\to\mcM$ assignment of jobs to machines to minimize $\max\{l_i\colon i\in \mcM\}$ where $l_i=\sum\limits_{j:\sg(j)=i}P_{ij}$ i.e. time taken by machine $i$ to complete all jobs assigned by $\sg$}
 \Begin{
 	Do binary search to find the minimum feasible $T$ for the LP.\;
-	Let $\hat{T}$ is the minimum feasible time and $\tdx$ is the basic feasible solution.\;
+	Let $\hat{T}$ be the minimum feasible time and $\tdx$ be the basic feasible solution.\;
 	Construct the weighted graph $G=(\mcM\sqcup \mcJ,E)$ where $(i,j)\in E$ if $\tdx_{ij}>0$ and $w(i,j)=\tdx_{i,j}$.\;
 	$\mcC\longleftarrow$ Connected Components of $G$.\;
 	\For{$C\in\mcC$}{
