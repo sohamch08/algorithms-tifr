@@ -1,14 +1,14 @@
-\chapter{Dijkstra Algorithm with Data Structures}
+\chapter{Dijkstra's Algorithm with Data Structures}
 \begin{algoprob}
 	\problemtitle{Minimum Weight Path}
 	\probleminput{Directed Graph $G=(V,E)$, $s\in V$ is source and $W=\{w_e\in \bbZ_0\colon e\in E\}$}
 	\problemquestion{$\forall\ v\in V-\{s\}$ find minimum weight path $s\rightsquigarrow v$.}
 \end{algoprob}
 
-This is the problem we will discuss in this chapter. In this chapter we will often use the term `shortest distance' to denote the minimum weight path distance. One of the most famous algorithm for finding out minimum weight paths to all vertices from a given source vertex is Dijkstra's Algorithm
-\section{Dijkstra Algorithm}
-We will assume that the graph is given as adjacency list. Dijkstra Algorithm is basically dynamic programming. Suppose $\delta(v)$ is the shortest path distance from $s\rightsquigarrow v$.  Then we have the following relation:
-$$\delta(v)=\min\limits_{u:(u,v)\in E}\{\delta(u)+e(u,v)\}$$And suppose for any vertex $v\in V-\{s\}$, $dist(v)$ be the distance from $s$ estimated by the algorithm at any point. This is why  Dijkstra's algorithm maintains a set $S$  of vertices   whose final shortest-path weights from the source $s$ have already been determined. The algorithm repeatedly selects the vertex $u\in V-S$ with minimum shortest-path estimate and estimates the distances of neighbors of $u$. So here is the algorithm:
+This is the problem we will discuss in this chapter. In this chapter we will often use the term `shortest distance' to denote the minimum weight path distance. One of the most famous algorithms for finding out minimum weight paths to all vertices from a given source vertex is Dijkstra's Algorithm
+\section{Dijkstra's Algorithm}
+We will assume that the graph is given as adjacency list. Dijkstra's Algorithm is basically dynamic programming. Suppose $\delta(v)$ is the shortest path distance from $s\rightsquigarrow v$.  Then we have the following relation:
+$$\delta(v)=\min\limits_{u:(u,v)\in E}\{\delta(u)+w(u,v)\}$$And suppose for any vertex $v\in V-\{s\}$, $dist(v)$ be the distance from $s$ estimated by the algorithm at any point. This is why  Dijkstra's Algorithm maintains a set $S$  of vertices   whose final shortest-path weights from the source $s$ have already been determined. The algorithm repeatedly selects the vertex $u\in V-S$ with minimum shortest-path estimate and estimates the distances of neighbors of $u$. So here is the algorithm:
 
 \begin{algorithm}
 	\SetKwComment{Comment}{// }{ }
@@ -27,7 +27,7 @@ $$\delta(v)=\min\limits_{u:(u,v)\in E}\{\delta(u)+e(u,v)\}$$And suppose for any 
 	\caption{\prb{Dijkstra}$(G,s,W)$}
 \end{algorithm}
 
-Here below we give an example of how the Dijkstra algorithm works:
+Here below we give an example of how Dijkstra's Algorithm works:
 %\begin{center}
 
 \begin{figure}[h]
@@ -173,15 +173,15 @@ Here below we give an example of how the Dijkstra algorithm works:
 			(s4) edge [bend right, "$3$"]						(s2);
 		\end{scope}
 	\end{tikzpicture}
-	\caption{The execution of Dijkstra’s algorithm. The source s is the leftmost vertex. The 	shortest-path estimates appear within the vertices, and shaded edges indicate predecessor values. Black vertices are in the set $S$ and at any iteration of while loop the shaded vertex has the minimum value. At any iteration the red edges are the edges considered in minimum weight path from $s$ using only vertices in $S$.}
+	\caption{The execution of Dijkstra's Algorithm. The source s is the leftmost vertex. The 	shortest-path estimates appear within the vertices, and shaded edges indicate predecessor values. Black vertices are in the set $S$ and at any iteration of while loop the shaded vertex has the minimum value. At any iteration the red edges are the edges considered in minimum weight path from $s$ using only vertices in $S$.}
 \end{figure}
 
-Suppose at any iteration $t$, let $dist_t(v)$ denotes the distance $v$ from $s$ calculated by algorithm for any $v\in V$ and $S^{(t)}$ denote the content of $S$ at $t^{th}$ iteration. In order to show that the algorithm correctly computes the distances we prove the following lemma:
+Suppose at any iteration $t$, let $dist_t(v)$ denote the distance of $v$ from $s$ calculated by algorithm for any $v\in V$ and $S^{(t)}$ denote the content of $S$ at $t^{th}$ iteration. In order to show that the algorithm correctly computes the distances we prove the following theorem:
 \begin{Theorem}{}{}
 	For each $v\in S^{(t)}$, $\dl(v)=dist_t(v)$ for any iteration $t$.
 \end{Theorem}
 \begin{proof}
-	We will prove this induction. Base case is $|S^{(1)}|=1$. $S$ grows in size. Then only time $|S^{(1)}|=1$ is when $S^{(1)}=\{s\}$ and $d(s)=0=\dl(s)$. Hence, for base case this is correct.
+	We will prove this by induction. Base case is $|S^{(1)}|=1$. $S$ grows in size. Then only time $|S^{(1)}|=1$ is when $S^{(1)}=\{s\}$ and $dist_1(s)=0=\dl(s)$. Hence, for base case this is correct.
 
 	Suppose this is also true for $t-1$. Let at $t^{th}$ iteration the vertex $u\in V-S^{(t-1)}$ is picked. By induction hypothesis for all $v\in S^{(t)}-\{u\}$, $dist_t(v)=dist_{t-1}(v)=\dl(v)$. So we have to show that $dist_{t}(u)=\dl(u)$.
 
@@ -206,10 +206,10 @@ So naively we can use a linear array of size $n$ where each element of the array
 \section{Data Structure 2: Min Heap}
 A binary heap data structure is an array object that we can view as ``Almost complete binary'' tree (ACB tree). Each node of the tree corresponds to an element of the array. The tree is completely filled on all levels except possibly the lowest which is filled from the left up to a point.
 
-Let the ACB tree has height $h$. Then heap  is completely field until height $h-1$ i.e. every vertex up to  level $h-2$ has exactly two children and a node at height $h-1$ if  missing a child then:\begin{itemize}
-	\item Either both children are missing or only right child are missing.
+Let the ACB tree has height $h$. Then heap  is completely filled until height $h-1$ i.e. every vertex up to  level $h-2$ has exactly two children and a node at height $h-1$ if  missing a child then:\begin{itemize}
+	\item Either both children are missing or only the right child is missing.
 	\item Every vertex to the right of the node is missing both children.
-\end{itemize}An ACB tree height $h$ is represented as an array of size $2^h-1$. For vertex $v$ stored at $A[i]$, the left child of $A$ is at $A[2i]$ and the right child is at $A[2i+1]$ and the parent of $A$ is at $A\lt[\lt\lfloor\frac{i}{2}\rt\rfloor\rt]$.
+\end{itemize}An ACB tree height $h$ is represented as an array of size $2^h-1$. For vertex $v$ stored at $A[i]$, the left child of $v$ is at $A[2i]$ and the right child is at $A[2i+1]$ and the parent of $v$ is at $A\lt[\lt\lfloor\frac{i}{2}\rt\rfloor\rt]$.
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\textwidth]{images/Heap.pdf}
@@ -223,7 +223,7 @@ For minimum, we already know the root of the heap or the first element of $A$ is
 	\caption{\textsc{Extract-Min}$(A)$}
 	\SetKwComment{Comment}{// }{}
 	\DontPrintSemicolon
-	$t\longleftarrow A.\emph{size}$, $Minval\longleftarrow A[1].\emph{key}$\;
+	$t\longleftarrow A.\emph{size}$, $minval\longleftarrow A[1].\emph{key}$\;
 	$A[1]\longleftarrow A[t]$\;
 	$t\longleftarrow t-1$, $i\longleftarrow 1$\;
 	\While{True}{
@@ -268,17 +268,17 @@ After decreasing the \emph{key} of a node it may have smaller key than it's pare
 	$A[i]\longleftarrow k$\;
 	\While{$i>1$ and $A[i].\emph{key}<A\lt[\lfloor\frac{i}{2}\rfloor\rt].\emph{key}$}{
 		$curr\_elm\longleftarrow A[i]$\;
-		$A[i].\emph{key}\longleftarrow A\lt[\lt\lfloor\frac{i}{2}\rt\rfloor\rt]$\;
+		$A[i]\longleftarrow A\lt[\lt\lfloor\frac{i}{2}\rt\rfloor\rt]$\;
 		$A\lt[\lt\lfloor\frac{i}{2}\rt\rfloor\rt]\longleftarrow curr\_elm$\;
 		$i\longleftarrow\lt\lfloor\frac{i}{2}\rt\rfloor$
 	}
 \end{algorithm}
 Here again at each iteration of the while loop the height decreases by $1$. Hence, this takes at most $O(\log n)$ time.
 \subsection{Time Complexity Analysis of Dijkstra}
-Both \textsc{Extract-Min} and \textsc{Decrease-Key} takes $O(\log n)$ time for a min-heap. Now in a Dijkstra algorithm there are $n$ calls for \textsc{Extract-Min} and $m$ calls for \textsc{Decrease-Key}. Therefore, the total time taken by Dijkstra is $O(n\log n)+O(m\log n)=O(m\log n)$. But this is better when $m=o\lt(\frac{n^2}{\log n}\rt)$. Now we will show an improvement of min-heap where the amortized cost of \textsc{Extract-Min} is $O(\log n)$ and amortized cost of \textsc{Decrease-Key} is constant. But first we will take a detour of explaining amortized analysis.
+Both \textsc{Extract-Min} and \textsc{Decrease-Key} takes $O(\log n)$ time for a min-heap. Now in Dijkstra's Algorithm there are $n$ calls for \textsc{Extract-Min} and $m$ calls for \textsc{Decrease-Key}. Therefore, the total time taken by Dijkstra is $O(n\log n)+O(m\log n)=O(m\log n)$. But this is better when $m=o\lt(\frac{n^2}{\log n}\rt)$. Now we will show an improvement of min-heap where the amortized cost of \textsc{Extract-Min} is $O(\log n)$ and amortized cost of \textsc{Decrease-Key} is constant. But first we will take a detour of explaining amortized analysis.
 \section{Amortized Analysis}
 In amortized analysis, we average the time required to perform a sequence of data-structure operations over all the operations performed. With amortized analysis, we can show that the average cost of an operation is small, if we average over a sequence of operations, even though a single operation within the sequence might be expensive.
-\nt{Amortized analysis in not average-case analysis as  amortized analysis guarantees the average performance of each operation in the worst case}
+\nt{Amortized analysis is not average-case analysis as  amortized analysis guarantees the average performance of each operation in the worst case}
 
 Consider the following algorithm:
 \begin{algorithm}[]
@@ -326,12 +326,12 @@ In the next proof we will analyze by computing a necessary potential function. A
 	Consider the potential function $\Phi(i)=\#$1's in $X(i)$. Let at $i^{th}$ operation $t_i$ bits were flipped from $1\to 0$. Now any operation flips at most $1$ bit from $0\to 1$. Therefore, number of bit flips in $i^{th}$ operation is at most $t_i+1$. Therefore, we have $$\Phi(i)\leq \Phi(i-1)-t_i+1$$since the number of $1$'s in $\Phi(i)$ is decreased by $t_i$ many $1\to 0$ flips and then increased because of $1$ flip from $0\to 1$. Therefore, the cost at $i^{th}$ operation is $t_i+1\leq \Phi(i-1)-\Phi(i)+2$. Hence, the total number of bit flips in $t$ operations is $\Phi(0)-\Phi(t)+2t\leq 2t$.
 \end{proofmany}
 
-Hence, after $t$ operations the total number of bit flips is at most $2t$. Therefore, on average the cost per operation is at most $2$. Hence, the amortized cost of the operation is $2$. So we will use such amortized analysis on the next data structure to optimize the run time of Dijkstra Algorithm.
+Hence, after $t$ operations the total number of bit flips is at most $2t$. Therefore, on average the cost per operation is at most $2$. Hence, the amortized cost of the operation is $2$. So we will use such amortized analysis on the next data structure to optimize the run time of Dijkstra's Algorithm.
 \section{Data Structure 3: Fibonacci Heap}
 Instead of keeping just one Heap we will now keep an array of Heaps. We will also discard the idea of binary trees. We will now use a data structure which will take the benefit of the faster time of both the data structure i.e.
 \begin{center}
 	\begin{tabular}{c|c|c}
-		               & \prb{Extract-Min}                                       & \prb{Decrease-Key}                                 \\
+		               & \textsc{Extract-Min}                                       & \textsc{Decrease-Key}                                 \\
 		Linear Array   & $O(n)$                                                  & $\mathcolor{red}{\boxed{\mathcolor{black}{O(1)}}}$ \\
 		Min-Heap       & $\mathcolor{red}{\boxed{\mathcolor{black}{O(\log n)}}}$ & $O(\log n)$                                        \\[2mm]
 		Fibonacci Heap & $O(\log n)^*$                                           & $O(1)^*$
@@ -352,7 +352,7 @@ Since Fibonacci heap is an array of heaps there is a \emph{rootlist} which is th
 	\caption{A Fibonacci Heap with 5 heaps in the rootlist}
 \end{figure}
 \subsection{Inserting Node}
-To insert a node we call the \prb{Fib-Insert} function and in the function the algorithm initiates the node with setting up all the pointers and variables then add the node to the \emph{rootlist}.\parinf
+To insert a node we call the \textsc{Fib-Insert} function and in the function the algorithm initiates the node with setting up all the pointers and variables then add the node to the \emph{rootlist}.\parinf
 
 \begin{minipage}{0.45\textwidth}
 	\begin{algorithm}[H]
@@ -559,10 +559,10 @@ To prove that the amortized time of \textsc{Fib-Extract-Min} and \textsc{Fib-Dec
 \end{corollary}
 \subsection{Time Complexity Analysis of Dijkstra}
 
-Now we will calculate the amortized time of Dijkstra algorithm. Before that we will calculate the amortized cost of the data structure. Let in an algorithm  \textsc{Fib-Extract-Min} was called $t$ times. Therefore, total cost of all $t$ many \textsc{Fib-Extract-Min} calls is $O(t\log n+\text{total $\#$heaps created})$. Now heaps are created because of \textsc{Fib-Extract-Min} functions and \textsc{Fib-Decrease-Key} function. We know \textsc{Fib-Extract-Min} were called $t$ times and each time it created $O(\log n)$ heaps. Hence, in total \textsc{Fib-Extract-Min} created $O(t\log n)$ heaps. Therefore, time taken by the $t$ many \textsc{Fib-Extract-Min} calls is $O(t\log n+\#\textsc{Fib-Decrease-Key}\text{ calls})$.
+Now we will calculate the amortized time of Dijkstra's Algorithm. Before that we will calculate the amortized cost of the data structure. Let in an algorithm  \textsc{Fib-Extract-Min} was called $t$ times. Therefore, total cost of all $t$ many \textsc{Fib-Extract-Min} calls is $O(t\log n+\text{total $\#$heaps created})$. Now heaps are created because of \textsc{Fib-Extract-Min} functions and \textsc{Fib-Decrease-Key} function. We know \textsc{Fib-Extract-Min} were called $t$ times and each time it created $O(\log n)$ heaps. Hence, in total \textsc{Fib-Extract-Min} created $O(t\log n)$ heaps. Therefore, time taken by the $t$ many \textsc{Fib-Extract-Min} calls is $O(t\log n+\#\textsc{Fib-Decrease-Key}\text{ calls})$.
 
 Now suppose in that algorithm the function \textsc{Fib-Decrease-Key} were called $k$ times. Hence, this takes $O(k+\#\text{total number of \textsc{lost} bits reset})=O(k+\#\text{total number of \textsc{lost} bits set})$ time. Now the \emph{lost} bits are set only by the \textsc{Fib-Decrease-Key}. Therefore, $\#\text{total number of \textsc{lost} bits reset}=\#\text{\textsc{Fib-Decrease-Key} was called}$. Therefore, the total time taken by all the \textsc{Fib-Decrease-Key} calls is $O(k)$.
 
 Hence, in an algorithm if $t$ times \textsc{Fib-Extract-Min} was called and $k$ times \textsc{Fib-Decrease-Key} was called then total time taken by \textsc{Fib-Extract-Min} is $O(t\log n+k)$ and total time taken by \textsc{Fib-Decrease-Key} is $O(k)$. Therefore, amortized time taken by \textsc{Fib-Extract-Min} is $O(\frac{t}{k}\log n)$ and by \textsc{Fib-Decrease-Key} is $O(1)$.
 
-Now in the Dijkstra algorithm \textsc{Fib-Extract-Min} is called $n$ times and \textsc{Fib-Decrease-Key} is called $O(m)$ times where $n$ is the number of vertices in the graph and $m$ is the number of edges in the graph. Hence, the amortized cost of \textsc{Fib-Extract-Min} is $O(\log n)$ and \textsc{Fib-Decrease-Key} is $O(1)$. Therefore, using Fibonacci heap Dijkstra takes $(n\log n+m)$ time.
+Now in Dijkstra's Algorithm \textsc{Fib-Extract-Min} is called $n$ times and \textsc{Fib-Decrease-Key} is called $O(m)$ times where $n$ is the number of vertices in the graph and $m$ is the number of edges in the graph. Hence, the amortized cost of \textsc{Fib-Extract-Min} is $O(\log n)$ and \textsc{Fib-Decrease-Key} is $O(1)$. Therefore, using Fibonacci heap Dijkstra takes $(n\log n+m)$ time.
