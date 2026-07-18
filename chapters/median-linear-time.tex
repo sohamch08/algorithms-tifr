@@ -1,7 +1,7 @@
 \chapter{Median Finding in Linear Time}
 
 \begin{algoprob}
-	\problemtitle{Median Find}
+	\problemtitle{\prb{Median-Find}}
 	\probleminput{Set $S$ of $n$ distinct integers}
 	\problemquestion{Find the $\lt\lfloor\frac{n}{2}\rt\rfloor^{th}$ smallest integer in $S$}
 \end{algoprob}
@@ -13,12 +13,12 @@ The naive algorithm for this will be to sort the array in $O(n\log n)$ time then
 In this section we will show an algorithm to find the median of a given set of distinct integers in $O(n)$ time complexity. Consider the following two problems:
 
 \begin{algoprob}
-	\problemtitle{\textsc{Rank-Find} ($S,k$)}
+	\problemtitle{\prb{Rank-Find} ($S,k$)}
 	\probleminput{Set $S$ of $n$ distinct integers and an integer $k\leq n$}
 	\problemquestion{Find the $k^{th}$ smallest integer in $S$}
 \end{algoprob}
 \begin{algoprob}
-	\problemtitle{\textsc{Approximate-Split}($S$)}
+	\problemtitle{\prb{Approximate-Split}($S$)}
 	\probleminput{Set $S$ of $n$ distinct integers}
 	\problemquestion{Given $S$, return an integer $z\in S$ such that $z$ where $rank(z)\in \lt[\frac{n}{4},\frac{3n}{4}\rt]$}
 \end{algoprob}
@@ -28,7 +28,7 @@ In this section we will show an algorithm to find the median of a given set of d
 %Here suppose we can solve $\prb{Approximate-Split}$ easily. Now we want to solve $\prb{Rank-Find}$ using $\prb{Approximate-Split}$.
 \begin{algorithm}
 	\DontPrintSemicolon
-	\KwIn{Set $S$ of $n$ distinct integer and $k\in[n]$}
+	\KwIn{Set $S$ of $n$ distinct integers and $k\in[n]$}
 	\KwOut{$k^{th}$ smallest integer in $S$}
 	\Begin{
 		%$n\longleftarrow |S|$\;
@@ -47,13 +47,13 @@ Certainly if we can solve $\prb{Rank-Find}(S,k)$ for all $k\in[n]$ we can also s
 
 In the above algorithm $rank(z)\in \lt[\frac{n}{4},\frac{3n}{4}\rt]$. So $\frac{n}4\leq |S_L|,|S_R|\leq \frac{3n}4$. For now suppose $\prb{Rank-Find}(S,k)$ takes $T_{RF}(n)$ time and $\prb{Approximate-Split}(S)$ takes $T_{AS}(n)$ time. Then the time taken by the algorithm is  $$T_{RF}(n)\leq O(n)+T_{AS}(n)+T_{RF}\lt(\frac{3n}4\rt)$$
 \subsection{Solve \prb{Approximate-Split} using \prb{Rank-Find}}
-We first divide $S$ into groups of $5$ elements. So take $t=\lt\lceil\frac{n}5\rt\rceil$. Now we sort each group. Since each group have constant size this can be done in $O(n)$ time. So now consider the scenario:
+We first divide $S$ into groups of $5$ elements. So take $t=\lt\lceil\frac{n}5\rt\rceil$. Now we sort each group. Since each group has constant size this can be done in $O(n)$ time. So now consider the scenario:
 \begin{figure}[h]
 	\centering
 	\includegraphics{images/approx-split-using-rankfind}
 \end{figure}
 
-After sorting each of the groups we takes the medians of each group. Let $z$ be the median of the medians. We claim that $rank(z)\in  \lt[\frac{n}{4},\frac{3n}{4}\rt]$.
+After sorting each of the groups we take the medians of each group. Let $z$ be the median of the medians. We claim that $rank(z)\in  \lt[\frac{n}{4},\frac{3n}{4}\rt]$.
 
 \begin{algorithm}
 	\DontPrintSemicolon
@@ -70,7 +70,7 @@ After sorting each of the groups we takes the medians of each group. Let $z$ be 
 	\caption{\prb{Approximate-Split}$(S)$}
 \end{algorithm}
 
-So in the picture among elements in upper left the highest element is $z$ and among the elements in lower right the lowest element is $z$. We will show that the number of elements smaller than $z$ is between $\frac{n}{4} $ and $\frac{3n}{4}$. Let's call the set of elements in upper left box is $S_u$ and the set of elements in lower right box is $S_d$.
+So in the picture among elements in upper left the highest element is $z$ and among the elements in lower right the lowest element is $z$. We will show that the number of elements smaller than $z$ is between $\frac{n}{4} $ and $\frac{3n}{4}$. Let's call the set of elements in the upper left box $S_u$ and the set of elements in the lower right box $S_d$.
 
 \begin{lemma}{}{}
 	$|S_u|,|S_d|\geq\frac{n}{4}$
@@ -90,7 +90,7 @@ Hence using \prb{Approximate-Split} the final algorithm for \prb{Rank-Find} is t
 \begin{center}
 	\begin{algorithm}
 		\DontPrintSemicolon
-		\KwIn{Set $S$ of $n$ distinct integer and $k\in[n]$}
+		\KwIn{Set $S$ of $n$ distinct integers and $k\in[n]$}
 		\KwOut{$k^{th}$ smallest integer in $S$}
 		\Begin{
 			%$n\longleftarrow |S|$\;
