@@ -20,7 +20,7 @@ Suppose we are given a directed graph $G=(V,E)$ with a source vertex $s$ and a t
 \end{lemma}
 \begin{proof}
 	We have for every edge $e\in E$, $\exs\ v\in V$ such that $e\in \emph{in}(v)$ and $\exs\ u\in V$ such that $e\in \emph{out}(u)$. Hence, we get $$\sum_{e\in E}f(e)=\sum_{v\in V}\sum_{e\in\emph{in}(v)}f(e)=\sum_{v\in V}\sum_{e\in\emph{out}(v)}f(e)\implies \sum_{v\in V}\lt[\sum_{e\in\emph{in}(v)}f(e)-\sum_{e\in\emph{out}(v)}f(e)\rt]=0$$
-	Now we know $\forall\ v\in V\setminus\{s,t\}$. $\sum\limits_{e\in\emph{in}(v)}f(e)=\sum\limits_{e\in\emph{out}(v)}f(e)$. Therefore, we get $$ \sum_{v\in V}\lt[\sum_{e\in\emph{in}(v)}f(e)-\sum_{e\in\emph{out}(v)}f(e)\rt]=0\implies \sum_{v\in \{s,t\}}\lt[\sum_{e\in\emph{in}(v)}f(e)-\sum_{e\in\emph{out}(v)}f(e)\rt]=0\implies \sum\limits_{e\in \emph{out}(s)}f(e)-\sum\limits_{e\in \emph{in}(t)}f(e)$$Hence, we have $|f|=\sum\limits_{e\in \emph{in}(t)}f(e)$.
+	Now we know $\forall\ v\in V\setminus\{s,t\}$. $\sum\limits_{e\in\emph{in}(v)}f(e)=\sum\limits_{e\in\emph{out}(v)}f(e)$. Therefore, we get $$ \sum_{v\in V}\lt[\sum_{e\in\emph{in}(v)}f(e)-\sum_{e\in\emph{out}(v)}f(e)\rt]=0\implies \sum_{v\in \{s,t\}}\lt[\sum_{e\in\emph{in}(v)}f(e)-\sum_{e\in\emph{out}(v)}f(e)\rt]=0\implies \sum\limits_{e\in \emph{out}(s)}f(e)-\sum\limits_{e\in \emph{in}(t)}f(e)=0$$Hence, we have $|f|=\sum\limits_{e\in \emph{in}(t)}f(e)$.
 \end{proof}
 
 \begin{algoprob}
@@ -30,7 +30,7 @@ Suppose we are given a directed graph $G=(V,E)$ with a source vertex $s$ and a t
 \end{algoprob}
 
 \begin{Example}{}{}
-	Consider the following directed graph with capacities: $V=\{s,t,u,v\},\quad c_{s,u}=2,c_{s,v}=c_{u,t}=c_{v,t}=c_{u,v}=1$. Firstly the following function: $f':f'(s,u)=2=f(u,t)$. It is not a flow since $f(u,t)=2>1=c_{u,t}$. Now we define three different flow functions:
+	Consider the following directed graph with capacities: $V=\{s,t,u,v\},\quad c_{s,u}=2,c_{s,v}=c_{u,t}=c_{v,t}=c_{u,v}=1$. Firstly the following function: $f':f'(s,u)=2=f'(u,t)$. It is not a flow since $f'(u,t)=2>1=c_{u,t}$. Now we define three different flow functions:
 	\begin{center}
 		\begin{tikzpicture}[scale=1.5]
 			% Draw vertices with circles around them
@@ -75,7 +75,7 @@ Suppose we are given a directed graph $G=(V,E)$ with a source vertex $s$ and a t
 
 \section{Ford-Fulkerson Algorithm}
 \begin{Definition}{Residual Graph}{}
-	Given a directed graph $G=(V,E)$ and capacities $C_e$ for all $e\in E$ and an $s-t$ flow $f$ the residual graph $G_f=(V,E_f)$ has the edges with the following properties:
+	Given a directed graph $G=(V,E)$ and capacities $c_e$ for all $e\in E$ and an $s-t$ flow $f$ the residual graph $G_f=(V,E_f)$ has the edges with the following properties:
 	\begin{enumerate}[label=\protect\circled{\arabic*}]
 		\item If $(u,v)\in E$ and $f(u,v)>0$  then $(v,u)\in E_f$ and $c_f(u,v)=f(u,v)$. Such an edge is called a \emph{backward} edge.
 		\item If $(u,v)\in E$ and $f(u,v)<c_{u,v}$ then $(u,v)\in E_f$ and $c_f(u,v)=c_{u,v}-f(u,v)$. It is called \emph{forward} edge.
@@ -85,7 +85,7 @@ Suppose we are given a directed graph $G=(V,E)$ with a source vertex $s$ and a t
 \begin{algorithm}\label{ford-fulkerson}
 	\DontPrintSemicolon
 	\SetKwComment{Comment}{//}{}
-	\KwIn{Directed graph $G=(V,E)$, source $s$, target $t$ and edge capacities $C_e$ for all $e\in E$}
+	\KwIn{Directed graph $G=(V,E)$, source $s$, target $t$ and edge capacities $c_e$ for all $e\in E$}
 	\KwOut{Flow $f$ with maximum value}
 	\Begin{
 		\For{$e\in E$}{$f(e)=0$}
@@ -135,7 +135,7 @@ At any iteration let $P$ be the path from $s\rightsquigarrow t$. Then for all $e
 	If $f$ is a max flow then there is no $s\rightsquigarrow t$ path in $G_f$.
 \end{lemma}
 \begin{proof}
-	Suppose there is an $s\rightsquigarrow t$ path $P$ in $G_f$. We will show that then $f$ is not a max flow following the algorithm. Then $\forall\ e\in P$, $c_f(e)>0$. Hence, $\dl=\min\limits_{e\in P}c_f(e)\geq 1$. Now after the flow augmentation process of $f$ by $\dl$ we get a new valid flow $f'$ by \lmref{flowaugment} and by \lmref{flowaugment-flowvalue} we have $|f'|=|f|+\dl>||f|$. Hence, $f$ is not a maximum flow. Hence, contradiction. Therefore, there is no $s\rightsquigarrow t$ path in $G_f$.
+	Suppose there is an $s\rightsquigarrow t$ path $P$ in $G_f$. We will show that then $f$ is not a max flow following the algorithm. Then $\forall\ e\in P$, $c_f(e)>0$. Hence, $\dl=\min\limits_{e\in P}c_f(e)\geq 1$. Now after the flow augmentation process of $f$ by $\dl$ we get a new valid flow $f'$ by \lmref{flowaugment} and by \lmref{flowaugment-flowvalue} we have $|f'|=|f|+\dl>|f|$. Hence, $f$ is not a maximum flow. Hence, contradiction. Therefore, there is no $s\rightsquigarrow t$ path in $G_f$.
 \end{proof}
 \subsection{Max Flow Min Cut}
 \dfn{Cut Set}{For a graph $G=(V,E)$ and a subset $A\subseteq V$, the cut $(A,V\setminus A)$ is  a bipartition of $V$ where  the edges $E_A$ of the graph $G_A=(A,V\setminus A, E_A)$ is the set  $E_A= E\cap (A\times (V\setminus A))$.\parinn
@@ -175,7 +175,7 @@ Hence, at the end of the \hyperref[ford-fulkerson]{Ford-Fulkerson Algorithm} let
 
 Since the capacities of the edges can be very large we want an algorithm that returns the maximum flow with running time $\emph{poly}(n,m,\log c_e)$ where $n$ is the number of vertices and $m$ is the number of edges and $\log c_e$ basically means number of bits at most needed to represent the capacities.
 
-But Ford-Fulkerson algorithm takes does not run in \emph{poly}$(n,m,\log c_e)$ instead $\emph{poly}(n,m,c_e)$ as the while loop in the algorithm takes $\emph{poly}(c_e)$ many iterations. For example in the following graph: it takes around 100 steps
+But Ford-Fulkerson algorithm does not run in \emph{poly}$(n,m,\log c_e)$ instead $\emph{poly}(n,m,c_e)$ as the while loop in the algorithm takes $\emph{poly}(c_e)$ many iterations. For example in the following graph: it takes around 100 steps
 \begin{center}
 	\begin{tikzpicture}
 		\node[draw, circle] (A) at (0, 0) {$s$};
@@ -199,7 +199,7 @@ Suppose $f_i$ be the total flow after $i^{th}$ iteration. And $G_{f_i}$ be the r
 \begin{note}
 	In $i^{th}$ iteration of the Ford-Fulkerson Algorithm or Edmonds-Karp Algorithm if $P$ is the $s\rightsquigarrow t$ path in the residual graph $G_{f_i}$ where $e=(u,v)\in P$  is such that $c_{f_i}(u,v)=\dl=\min\limits_{e\in P}c_{f_i}(e)$ then the edge $(u,v)$ is not present in the next residual graph $G_{f_{i+1}}$. Thus, at least one edge disappears in each iteration of Ford-Fulkerson or Edmonds-Karp Algorithm.
 \end{note}
-Now we will prove following two lemmas which will help us to prove that the Edmond-Karp algorithm takes $O(mn)$ iterations.
+Now we will prove following two lemmas which will help us to prove that the Edmonds-Karp algorithm takes $O(mn)$ iterations.
 \begin{lemma}{}{distincreasewithiteration}
 	At any iteration $i$, 	$\forall\ v\in V$, $\emph{dist}_i(v)\leq\emph{dist}_{i+1}(v)$
 \end{lemma}
@@ -282,7 +282,7 @@ Now for each $v\in V$ we assign a label $l(v)\in\bbZ_0$. The algorithm then send
 \begin{algorithm}
 	\DontPrintSemicolon
 	\SetKwComment{Comment}{ //}{}
-	\KwIn{Directed graph $G=(V,E)$, source $s$, target $t$ and edge capacities $C_e$ for all $e\in E$}
+	\KwIn{Directed graph $G=(V,E)$, source $s$, target $t$ and edge capacities $c_e$ for all $e\in E$}
 	\KwOut{Flow $f$ with maximum value}
 	\Begin{
 		Initially $\forall\ e=(s,u)\in E$, $f(e)=c_e$ and $f(e)=0$ for all other edges.\;
@@ -301,7 +301,7 @@ Now for each $v\in V$ we assign a label $l(v)\in\bbZ_0$. The algorithm then send
 \end{algorithm}
 In the algorithm in line 8 if $\dl=c_f(v,u)$ then we call it \emph{saturating push} and if $\dl=\emph{excess}_f(v)$ then we call it \emph{non-saturating push}.
 
-Now we will show an example of how the algorithm on a graph. We will start the algorithm with the following graph:
+Now we will show an example of how the algorithm works on a graph. We will start the algorithm with the following graph:
 \begin{center}
 	\begin{tikzpicture}
 		\node[circle,draw] (s) at (0,0) {$s$};
@@ -378,7 +378,7 @@ Below we will show change of the residual graph and preflow in each iteration of
 		      \draw[-latex] ($(s)+(0.3,0.7)$) -- ($(v)-(0.3,-0.7)$) node[above, midway]{$6$};
 		      \draw ($(s)+(-0.5,0.7)$) node[left]{$f:$};
 		      \draw[-latex] ($(v)+(0.3,0.7)$) -- ($(t)-(0.3,-0.7)$) node[above, midway]{$4$};
-		      \draw (10,0) node[text width=9cm]{Since $\emph{excess}_ff(v)=2>0$,  in next 3 iterations again  $v$ is selected. Since there is no edge $(v,u)$ with $l(u)=l(v)-1$, label of $v$ gets increased every time. Which becomes $4$ after $3$ iterations.};
+		      \draw (10,0) node[text width=9cm]{Since $\emph{excess}_f(v)=2>0$,  in next 3 iterations again  $v$ is selected. Since there is no edge $(v,u)$ with $l(u)=l(v)-1$, label of $v$ gets increased every time. Which becomes $4$ after $3$ iterations.};
 	      \end{tikzpicture}
 	      %\item 
 	\item Step 6:
@@ -400,7 +400,7 @@ Below we will show change of the residual graph and preflow in each iteration of
 		      \draw[-latex] ($(s)+(0.3,0.7)$) -- ($(v)-(0.3,-0.7)$) node[above, midway]{$4$};
 		      \draw ($(s)+(-0.5,0.7)$) node[left]{$f:$};
 		      \draw[-latex] ($(v)+(0.3,0.7)$) -- ($(t)-(0.3,-0.7)$) node[above, midway]{$4$};
-		      \draw (10,0) node[text width=9cm]{Since $\emph{excess}_f(v)=2>0$,  in this iteration again  $v$ is selected. There is an edge $(v,s)$ with $l(s)=3=l(v)-1=4-1$. Now $\dl=\emph{excess}_f(v,s)=2$. Hence, it's non-saturating push. So the preflow gets updated $f(s,v)=6-2=4$, $f(v,t)=4$. Now it's a valid flow. Now there is no vertex with postive \emph{excess}. Hence, the algorithm stops.};
+		      \draw (10,0) node[text width=9cm]{Since $\emph{excess}_f(v)=2>0$,  in this iteration again  $v$ is selected. There is an edge $(v,s)$ with $l(s)=3=l(v)-1=4-1$. Now $\dl=\emph{excess}_f(v)=2$. Hence, it's non-saturating push. So the preflow gets updated $f(s,v)=6-2=4$, $f(v,t)=4$. Now it's a valid flow. Now there is no vertex with positive \emph{excess}. Hence, the algorithm stops.};
 	      \end{tikzpicture}
 \end{itemize}
 %\end{example}
@@ -446,7 +446,7 @@ Now we will show the correctness of the algorithm.
 	There is no $s\rightsquigarrow t$ path in $G_{f^i}$ in any iteration $i$. Thus when the algorithm terminates $f$ is a max flow.
 \end{corolary}
 \begin{proof}
-	Now $l(s)=n$ and $l(t)=0$. We fix $v$ and $i$. If there is a $s\rightsquigarrow v$ path in $G_{f^i}$ then length of the path is at most $n-1$. For each edge in the path the label decreases by at most $1$ by \lmref{eachedgelabeldecrease1}. Hence, $l(v)\geq 1$. Therefore, for every vertex $v\in V$, reachable from $s$ we have $l(v)\geq 1$. But $l(t)=0$. Hence, $t$ is not reachable from $s$. 	Hence, if the algorithm terminates, band if $f$ is a valid flow then y \hyperref[th:maxflowmincut]{Max Flow Min Cut Theorem}  it is a max flow.
+	Now $l(s)=n$ and $l(t)=0$. We fix $v$ and $i$. If there is a $s\rightsquigarrow v$ path in $G_{f^i}$ then length of the path is at most $n-1$. For each edge in the path the label decreases by at most $1$ by \lmref{eachedgelabeldecrease1}. Hence, $l(v)\geq 1$. Therefore, for every vertex $v\in V$, reachable from $s$ we have $l(v)\geq 1$. But $l(t)=0$. Hence, $t$ is not reachable from $s$. 	Hence, if the algorithm terminates, and if $f$ is a valid flow then by \hyperref[th:maxflowmincut]{Max Flow Min Cut Theorem}  it is a max flow.
 \end{proof}
 \begin{corolary}{}{eachvertexlabel2n}
 	$\forall\ v\in V$, $\forall\ i$, $l(v)\leq 2n$.
@@ -480,7 +480,7 @@ Now we need a bound on the number of push operations. We will count separately t
 				\draw[dashed] (4,-1) node [right]{$l(w)=l(v)-1$}  -- (B);
 				\draw[-latex] (A) -- (B);
 			\end{scope}
-			\draw[thick,-latex] (3.5,-0.6) -- node[midway, above]{Saturated Push}(7.5,-0.6);
+			\draw[thick,-latex] (3.5,-0.6) -- node[midway, above]{Saturating Push}(7.5,-0.6);
 			\begin{scope}[shift={(8,0)}]
 				\node[draw, circle] (A) at (0, 0) {$v$};
 				\node[draw, circle] (B) at (2, -1) {$w$};
@@ -493,7 +493,7 @@ Now we need a bound on the number of push operations. We will count separately t
 		\end{tikzpicture}
 	\end{center}
 
-	Therefore, after a saturated push along $(v,w)$ the edge vanishes and the $(w,v)$ edge is there. Hence, in order for another push along $(v,w)$ the algorithm must push flow along $(w,v)$. And this happens when we have the new labels of $v,w$ follow the condition $l'(w)=l'(v)+1$. Since by \hyperref[obs-labelsmonotone]{Observation \ref{obs-labelsmonotone}} the labels never decreases in order for $l(w)=l(v)+1$ the label of $v$ must  increase  by at least $2$.
+	Therefore, after a saturating push along $(v,w)$ the edge vanishes and the $(w,v)$ edge is there. Hence, in order for another push along $(v,w)$ the algorithm must push flow along $(w,v)$. And this happens when we have the new labels of $v,w$ follow the condition $l'(w)=l'(v)+1$. Since by \hyperref[obs-labelsmonotone]{Observation \ref{obs-labelsmonotone}} the labels never decreases in order for $l(w)=l(v)+1$ the label of $v$ must  increase  by at least $2$.
 
 	Now starting from $l(v)=0$ we have by \lmref{eachvertexlabel2n} $l(v)\leq 2n$ and for each saturating push along $(v,w)$ the $l(v)$ increase by $2$. Hence, at most $n$ many saturating pushes occurred along $(v,w)$. Now in the original graph since there are $m$ edges the total number of saturating pushes is $\leq 2mn$.
 \end{proof}
@@ -522,8 +522,8 @@ Since there are at most $2n^2$ relabeling operations by  \corref{relabel2n2}, $\
 \begin{observation}
 	For each saturating push $\emph{excess}_f(v,w)$ might not go to $0$ and Therefore, $\Phi$ might increase.
 \end{observation}
-Now by \lmref{satpush2mn} total number of saturated pushes is at most $2mn$. And by \corref{eachvertexlabel2n} each vertex has label at most $2n$. Hence, in total $\Phi(f)$ can increase at most $2mn\times 2n=4mn^2$ by saturated pushes. Hence, $\Phi(f)$ increases at most $2n^2+2mn\times 2m=O(mn^2)$.
+Now by \lmref{satpush2mn} total number of saturating pushes is at most $2mn$. And by \corref{eachvertexlabel2n} each vertex has label at most $2n$. Hence, in total $\Phi(f)$ can increase at most $2mn\times 2n=4mn^2$ by saturating pushes. Hence, $\Phi(f)$ increases at most $2n^2+2mn\times 2n=O(mn^2)$.
 
 
 Now $$\#\text{Non-saturating Pushes}  \leq \text{Total decrease in }\Phi\leq \text{Total increase in }\Phi\leq 2n^2+4mn^2=O(mn^2)$$
-Therefore, total number of iterations of the \prb{While} loop is $\#$Relabeling$+\#$Saturated Push$+\#$Non-saturated Push$= 2n^2+2mn+O(mn^2)=O(mn^2)$.  There fore the algorithm takes $O(mn^2)$ iteration. In each iteration it takes $O(m+n)$ time. Therefore, the runtime of the algorithm is $O(mn^2)O(n+m)=O(m^2n^2)$.
+Therefore, total number of iterations of the \prb{While} loop is $\#$Relabeling$+\#$Saturating Push$+\#$Non-saturating Push$= 2n^2+2mn+O(mn^2)=O(mn^2)$.  Therefore the algorithm takes $O(mn^2)$ iteration. In each iteration it takes $O(m+n)$ time. Therefore, the runtime of the algorithm is $O(mn^2)O(n+m)=O(m^2n^2)$.
