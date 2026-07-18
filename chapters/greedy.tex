@@ -30,7 +30,7 @@ There is also a maximum matching which can be easily understood from the name:
 	\Begin{
 	$M\longleftarrow \emptyset$\;
 	Order the edges $E=\{e_1,\dots, e_k\}$ arbitrarily\;
-	\For{$e\in E$}{\If{$M\cup \{u\}$ is matching}{$M\longleftarrow M\cup \{e\}$}}
+	\For{$e\in E$}{\If{$M\cup \{e\}$ is matching}{$M\longleftarrow M\cup \{e\}$}}
 	\Return{$M$}	
 }
 \caption{\prb{Maximal-Matching}}
@@ -71,7 +71,7 @@ This brings us to the following result:
 Now note that there are at most  two edges in $M^{\star}$ that are adjacent to an edge $e'\in M$ which will be mapped to $e'$. Hence, $$|M\setminus M^{\star}|\geq \frac12 |M^{\star}\setminus M|$$Therefore $|f^{-1}(e')|\leq 2$ $\forall\ e'\in M$. Hence, $$|M^\star|=|M\cap M^{\star}|+|M^{\star}\setminus M|\leq |M\cap M^{\star}|+2|M\setminus M^{\star}|\leq 2|M|$$Therefore we have the result $|M|\geq \frac12|M^{\star}|$. 
 \end{proof}
 \begin{alternate-proof} 
-	Let $M_1$ and $M_2$ are two matchings. Consider the symmetric difference $M_1\triangle M_2$.  This consists of edges that are in exactly one of $M_1$ and $M_2$. Now in $M\triangle M^{\star}$ we have the following properties:
+	Let $M_1$ and $M_2$ be two matchings. Consider the symmetric difference $M_1\triangle M_2$.  This consists of edges that are in exactly one of $M_1$ and $M_2$. Now in $M\triangle M^{\star}$ we have the following properties:
 	\begin{enumerate}[label=(\alph*)]
 		\item Every vertex in $M\triangle M^{\star}$ has degree $\leq 2\implies $ Each component is a path or an even cycle. 
 		\item The edges of $M$ and $M^{\star}$ alternate. 
@@ -85,7 +85,7 @@ Now note that there are at most  two edges in $M^{\star}$ that are adjacent to a
 			No connected component is a single edge. 
 		\end{claim}		
 		\begin{proof}
-			This is because let $e$ be a connected component. So the two edges $e_1,e_2$ which are adjacent to $e$,  they are either in both $M$ and $M^{\star}$ or not in $M$ and $M^{\star}$. The former case is not possible because then $e_1,e_2,e$ are all in either $M$ or $M^{\star}$ which is not possible as they do not satisfy the condition of matching. For the later case let $e\in M^{\star}$. Then $e\notin M$. That means $e,e_1,e_2\notin M$ which is not possible since $M$ is also a maximum matching. By similar reasoning if $e\in M$ and $e\notin M^{\star}$ then also an impossible event occurs. Therefore, no connected component is a single edge.
+			This is because let $e$ be a connected component. So the two edges $e_1,e_2$ which are adjacent to $e$,  they are either in both $M$ and $M^{\star}$ or not in $M$ and $M^{\star}$. The former case is not possible because then $e_1,e_2,e$ are all in either $M$ or $M^{\star}$ which is not possible as they do not satisfy the condition of matching. For the latter case let $e\in M^{\star}$. Then $e\notin M$. That means $e,e_1,e_2\notin M$ which is not possible since $M$ is also a maximum matching. By similar reasoning if $e\in M$ and $e\notin M^{\star}$ then also an impossible event occurs. Therefore, no connected component is a single edge.
 		\end{proof}
 	\end{minipage}
 \end{center}
@@ -133,7 +133,7 @@ There is an optimal binary encoding tree such that the least frequent element an
 \begin{proof}
 Let $T$ be optimal binary encoding tree. Suppose $x$, $y$ are the least frequent element and the second least frequent element. And suppose $b$, $c$  be two siblings at the maximum height of the tree (There may be many such siblings, and if so pick any such pair.). If $\{x,y\}=\{b,c\}$ we are done. So suppose not. Let the frequencies of $x,y,b,c$ are respectively $p(x),p(y),p(b),p(c)$ and heights of $x,y,b$ are $h_x,h_y$ and $h$ respectively.  WLOG assume $p(x)\leq p(y)$ and $p(b)\leq p(c)$. 
 
-Now since we know $x,y$ have the smallest frequencies we have $p(x)\leq p(b)$ and $p(y)\leq p(c)$. And since $b,c$ have the maximum height we have $h_x,h_y\leq h$. So we switch the position of $x$ with $b$ to form the new tree $T'$. And from $T'$ we swap the positions fo $y$ and $c$ to form a new tree $T''$.
+Now since we know $x,y$ have the smallest frequencies we have $p(x)\leq p(b)$ and $p(y)\leq p(c)$. And since $b,c$ have the maximum height we have $h_x,h_y\leq h$. So we switch the position of $x$ with $b$ to form the new tree $T'$. And from $T'$ we swap the positions of $y$ and $c$ to form a new tree $T''$.
 
 \begin{center}
 	\begin{tikzpicture}[
@@ -204,7 +204,7 @@ Now since we know $x,y$ have the smallest frequencies we have $p(x)\leq p(b)$ an
 
 Now we will calculate how the cost changes as we go from $T$ to $T'$ and $T'$ to $T''$. First check for $T\to T'$. Almost all the nodes contribute the same except $x,b$. So we have $$\prb{Cost}(T)-\prb{Cost}(T')=(h_x\cdot p(x)+h\cdot p(b))-(h_x\cdot p(b)+h\cdot p(x))=(p(b)-p(x))(h-h_x)\geq 0$$Therefore swapping $x$ and $b$ does not increase the cost and since $T$ is the optimal binary encoding tree the cost doesn't decrease either. Therefore the costs are equal. Hence $T'$ is also an optimal tree. 
 
-Similarly we calculate cost for going from $T'$ to $T''$ we have $$\prb{Cost}(T')-\prb{Cost}(T'')=(h_y\cdot p(y)+h\cdot p(c))-(h_y\cdot p(c)+h\cdot p(y))=(p(c)-p(y))(h-h_y)\geq 0$$Therefore swapping $y$ and $c$ also does not increase the cost and since $T'$ is the optimal binary encoding tree the cost doesn't decrease either. Therefore the costs are equal. Hence $T''$ is also an optimal tree. Hence $T''$ is the optimal tree where the least frequent element and second last frequent element are siblings.
+Similarly we calculate cost for going from $T'$ to $T''$ we have $$\prb{Cost}(T')-\prb{Cost}(T'')=(h_y\cdot p(y)+h\cdot p(c))-(h_y\cdot p(c)+h\cdot p(y))=(p(c)-p(y))(h-h_y)\geq 0$$Therefore swapping $y$ and $c$ also does not increase the cost and since $T'$ is the optimal binary encoding tree the cost doesn't decrease either. Therefore the costs are equal. Hence $T''$ is also an optimal tree. Hence $T''$ is the optimal tree where the least frequent element and second least frequent element are siblings.
 \end{proof}
 
 
@@ -226,7 +226,7 @@ By the \lmref{complete-tree} and \lmref{least-frequents-siblings} we have that t
 			$p(a_1)$, & $p(a_2)$, & $\cdots$, & $p(a_{i-1})$,&$p(a_{i+1})$  & $\cdots$, & $p(a_{j-1})$,& $p(a_{j+1})$, & $\cdots$, & $p(a_n)$, & $p(a_i)+p(a_j)$ 
 		\end{tabular} 
 	\end{center}
-	Let $T'$ be the optimal tree for this instance $\mcI'$. Then there is an optimal tree for the original instance $\mcI$ obtained from $T'$ by replacing the leaf of $b$ by an internal node with children $a_i$ and $a_j$.
+	Let $T'$ be the optimal tree for this instance $\mcI'$. Then there is an optimal tree for the original instance $\mcI$ obtained from $T'$ by replacing the leaf of $z$ by an internal node with children $a_i$ and $a_j$.
 \end{Theorem}
 \begin{proof}
 	We will prove this by contradiction. Suppose $\hat{T}$ is optimal for $\mcI$. Then $\prb{Cost}(\hat{T})<\prb{Cost}(T)$. In $\hat{T}$ we know $a_i$ and $a_j$ are siblings by \lmref{least-frequents-siblings}. Now consider $\hat{T}'$ for instance $\mcI'$ where we merge $a_i,a_j$ leaves and their parent into a leaf for symbol $z$. 
@@ -329,7 +329,7 @@ $\prb{Insert}(Q,z)$
 	For $n=k$ we know that by \lmref{least-frequents-siblings} and \lmref{least-frequent-max-height} that the two symbols $x$ and $y$ of lowest probabilities are siblings and they have the maximum height. Huffman's algorithm replaces these nodes by a character $z$ whose probability is the sum of their probabilities. Now we have 1 less symbols. So by inductive hypothesis Huffman's algorithm computes the optimal binary encoding tree for the $k-1$ symbols. Call it $T_{n-1}$. Then the algorithm replaces $z$ with a parent node with children $x$ and $y$ which results in a tree $T_n$ whose cost is higher by a fixed amount $p(z)=p(x)+p(y)$. Now since $T_{n-1}$ is optimal by \thmref{replace-less-variable-case} we have $T_n$ is also optimal.
 \end{proof}
 \section{Matroids}
-\dfn{Matroid}{A matroid $M=(E,\mcI)$ has a ground set $E$ and a collection $I$ of subsets of $E$ called the \textit{Independent Sets} st\begin{enumerate}
+\dfn{Matroid}{A matroid $M=(E,\mcI)$ has a ground set $E$ and a collection $\mcI$ of subsets of $E$ called the \textit{Independent Sets} st\begin{enumerate}
 		\item Downward Closure: If $Y\in \mcI$ then $\forall \ X\subseteq Y$, $X\in \mcI$.
 		\item Exchange Property: If $X,Y\in \mcI$, $|X|<|Y|$ then $\exs\ e\in Y-X$ such that $X\cup \{e\}$ also written as $X+e\in \mcI$
 \end{enumerate}}
@@ -344,11 +344,11 @@ An element $x\in E$ extends $A\in\mcI$ if $A\cup \{x\}\in\mcI$. And $A$ is maxim
 
 \textbf{Base:} Maximal Independent sets are called bases.
 
-\textbf{Rank of $\boldsymbol{S\in I}$:} $\max\{|X|\colon X\subseteq S, X\in I\}$
+\textbf{Rank of $\boldsymbol{S\in \mcI}$:} $\max\{|X|\colon X\subseteq S, X\in \mcI\}$
 
 \textbf{Rank of a Matroid:} Size of the base.
 
-\textbf{Span of $\boldsymbol{S\in I}$:} $\{e\in E\colon rank(S)=rank(S+e)\}$
+\textbf{Span of $\boldsymbol{S\in \mcI}$:} $\{e\in E\colon rank(S)=rank(S+e)\}$
 
 
 
@@ -365,7 +365,7 @@ An element $x\in E$ extends $A\in\mcI$ if $A\cup \{x\}\in\mcI$. And $A$ is maxim
 	\end{enumerate}
 Therefore $M$ is a matroid
 \end{proof}
-\item \textbf{Partition Matroid:} Given $E$, $\{P_1,\dots, P_l\}$ such that $E=\bigsqcap\limits_{i=1}^lP_i$ and $k_1,\dots, k_l\in\bbZ_0$ then take $$\mcI=\{S\subseteq E\colon \forall\ k\in[l],\ |S\cap P_j|\leq k_j\}$$
+\item \textbf{Partition Matroid:} Given $E$, $\{P_1,\dots, P_l\}$ such that $E=\bigsqcup\limits_{i=1}^lP_i$ and $k_1,\dots, k_l\in\bbZ_0$ then take $$\mcI=\{S\subseteq E\colon \forall\ k\in[l],\ |S\cap P_j|\leq k_j\}$$
 \begin{lemma}{}{}
 	$M=(E,\mcI)$ defined as above is a matroid
 \end{lemma}
@@ -423,21 +423,21 @@ This matroid is also called Metric Matroid.
 \subsection{Finding Max Weight Base}\label{matroid-max-weight-base}
 \begin{algoprob}
 	\problemtitle{Max Weight Base}
-	\probleminput{A matroid $M=(E,I)$ is given as an input as an oracle and a weight function $W:E\to \bbR$.}
+	\probleminput{A matroid $M=(E,\mcI)$ is given as an input as an oracle and a weight function $W:E\to \bbR$.}
 	\problemquestion{Find the maximum weight base of the matroid.}
 \end{algoprob}
 
 We will solve this using greedy algorithm.
 
 \begin{algorithm}[H]
-	\KwIn{A matroid $M=(E,I)$ is given as an input as an oracle and a weight function $W:E\to \bbR$.}
+	\KwIn{A matroid $M=(E,\mcI)$ is given as an input as an oracle and a weight function $W:E\to \bbR$.}
 	\KwOut{Find the maximum weight base of the matroid}
 	\DontPrintSemicolon
 	\Begin{
 		Assume $w(1)\geq \cdots \geq w(n)$\;
 		$S\leftarrow \emptyset$\;
-		$I\leftarrow \{S\}$\;
-		\For{$i=1$ to $n$}{\If{$S+i\in I$}{$S\leftarrow S+i$}}
+		$\mcI\leftarrow \{S\}$\;
+		\For{$i=1$ to $n$}{\If{$S+i\in \mcI$}{$S\leftarrow S+i$}}
 		\Return{S}
 	}
 	\caption{\prb{Max-Weight-Base}($E,W$)}
@@ -471,7 +471,7 @@ Let the final set after $n$ iterations be the set $T=\{t_1,\dots, t_l\}$. Now we
 \begin{proof}
 	We will prove by induction. Base Case: $i=0$. Then $T_i=\emptyset$. So the statement follows naturally.
 	
-	Assume $T_{i-1}$ is maximum weight independent set with at most $i-1$ elements. Now for a contradiction, say $\hat{T}_i\in\mcI$ of size at most $i$ with strictly larger weight than $T_i$. Then $\exs\ x\in \hat{T_i}-T_{i-1}$ such that $T_{i-1}\cup \{x\}\in \mcI$. Then we have $$wt(\hat{T}_i-x)\leq wt(T_{i-1})$$by inductive hypothesis. The only element that extend $T_{i-1}$ are those which comes after $t_{i}$. Therefore, $wt(x)\leq wt(t_i)$. Hence, we have $$wt(\hat{T}_i-x)+wt(x)\leq wt(T_{i-1})+wt(t_i)\implies wt(\hat{T}_i)\leq wt(T_i)$$But we assumed that $wt(\hat{T}_i)>wt(T_i)$. Hence, contradiction \ctr
+	Assume $T_{i-1}$ is maximum weight independent set with at most $i-1$ elements. Now for a contradiction, say $\hat{T_i}\in\mcI$ of size at most $i$ with strictly larger weight than $T_i$. Then $\exs\ x\in \hat{T_i}-T_{i-1}$ such that $T_{i-1}\cup \{x\}\in \mcI$. Then we have $$wt(\hat{T_i}-x)\leq wt(T_{i-1})$$by inductive hypothesis. The only element that extend $T_{i-1}$ are those which comes after $t_{i}$. Therefore, $wt(x)\leq wt(t_i)$. Hence, we have $$wt(\hat{T_i}-x)+wt(x)\leq wt(T_{i-1})+wt(t_i)\implies wt(\hat{T_i})\leq wt(T_i)$$But we assumed that $wt(\hat{T_i})>wt(T_i)$. Hence, contradiction \ctr
 \end{proof}
 \end{claimwidth}
 
@@ -511,7 +511,7 @@ Now  for any $S\subseteq J$, and $t\in\bbZ_0$, define $N_t(S)=\{j\in S\colon d_j
 
 \begin{itemize}[wide]
 	\item[$3\implies 1$:] This follows naturally
-	\item[$1\implies 2$:] Suppose not. Then $\exs$ $t$ such that $|N_t(S)|>t$. Then by time $t$, greater than $t$ many jobs have to be completed. But  $S$ is feasible, so every job is finished by deadlines and each job takes unit take. Hence by time $t$, more than $t$ jobs can not be finished. Hence, contradiction.
+	\item[$1\implies 2$:] Suppose not. Then $\exs$ $t$ such that $|N_t(S)|>t$. Then by time $t$, greater than $t$ many jobs have to be completed. But  $S$ is feasible, so every job is finished by deadlines and each job takes unit time. Hence by time $t$, more than $t$ jobs can not be finished. Hence, contradiction.
 	\item[$2\implies 3$:] The schedule orders the jobs by deadline. We will use induction on $t$. For $t=1$ we have $|N_1(S)|\leq 1$. Hence, by $t=1$ at most one job is completed. At $t=1$ the jobs are completed within deadline. Suppose till time $t-1$ the jobs are completed within deadlines. At time $t$ we have $|N_t(S)|\leq t$. Therefore, all the jobs with deadlines $\leq t$ in $S$. So all the jobs in $N_t(S)$ can be completed within time $t$ in any order. Therefore, if we complete the jobs with deadline $<t$ first, and then we can complete all the jobs with deadline $t$ within time $t$. Hence, at time $t$ all the jobs are completed within their deadlines. Hence, by mathematical induction at time $t=n$ all the jobs are completed within deadline. Therefore, the schedule orders jobs by deadline then it is a feasible schedule.
 \end{itemize}
 \end{proof}
@@ -524,7 +524,7 @@ Now  for any $S\subseteq J$, and $t\in\bbZ_0$, define $N_t(S)=\{j\in S\colon d_j
 \begin{alternate-proof}
 	\begin{enumerate}[label=\bfseries\tiny\protect\circled{\small\arabic*}]
 		\item Downward Closure: If $S\in\mcI$ then $S$ is feasible. Then for any subset $T$ of $S$ all the jobs are completed within deadlines since $S$ is feasible. So $T\in \mcI$.
-		\item Exchanges Property: Given $S,T\in\mcI$ and $|T|<|S|$. Now order $S$ and $T$ by deadlines. Let $j$ be the job with largest deadline that is not in $T$ i.e. $j=\underset{i\in S\setminus T}{\max}d_i$. Then we claim that $T\cup \{j\}\in\mcI$. \parinn
+		\item Exchange Property: Given $S,T\in\mcI$ and $|T|<|S|$. Now order $S$ and $T$ by deadlines. Let $j$ be the job with largest deadline that is not in $T$ i.e. $j=\underset{i\in S\setminus T}{\max}d_i$. Then we claim that $T\cup \{j\}\in\mcI$. \parinn
 		
 		Now define $$T^<=\{i\in T\colon d_i<d_j\}\qquad T^>=\{i\in T\colon d_i>d_j\}$$And also similarly define$$S^<=\{i\in S\colon d_i<d_j\}\qquad S^>=\{i\in S\colon d_i>d_j\}$$As we defined $j$ we have $T^>=S^>$. Since we have $|S|>|T|$ we have $|S^<|\geq |T^<|$.  
 		
