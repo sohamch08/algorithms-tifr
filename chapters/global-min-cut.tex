@@ -60,13 +60,13 @@ Instead of naively solving the problem like above we will use randomization and 
 
 Then we have the following lemma:
 \begin{lemma}{}{}
-	Say $k$ is the size of global min cut in $G'=(V',E')$ [$G$ possible a multigraph] i.e. $\exs\ S\subseteq V'$ such that $|\dl(S)|=k$. Then $\min \{\deg(v)\mid v\in V'\}\geq k$ and $|E'|\geq \frac{k}{2}|V'|$.
+	Say $k$ is the size of global min cut in $G'=(V',E')$ [$G'$ possibly a multigraph] i.e. $\exs\ S\subseteq V'$ such that $|\dl(S)|=k$. Then $\min \{\deg(v)\mid v\in V'\}\geq k$ and $|E'|\geq \frac{k}{2}|V'|$.
 \end{lemma}
 \begin{proof}
 	If any vertex $v\in V'$ has degree less than $k$ then we can take the cut $(\{v\}, V'\setminus\{v\})$ then $|\dl(v)|<k$, but that contradicts the fact that size of global min cut is $k$. Hence, contradiction \ctr Therefore $\forall\ v\in V'$, $\deg(v)\geq k$. Therefore, $|E'|=\frac12\sum\limits_{v\in V'}\deg(v)\geq \frac{k}2\cdot |V'|$.
 \end{proof}
 
-So we at each round we will pick an edge from the graph uniformly at random and then contract that edge and in the next round we will pick an edge from the contracted graph. We will do $n-2$ such iterations since after that we are left with $2$ supernodes $(X,V\setminus X)$.
+So at each round we will pick an edge from the graph uniformly at random and then contract that edge and in the next round we will pick an edge from the contracted graph. We will do $n-2$ such iterations since after that we are left with $2$ supernodes $(X,V\setminus X)$.
 \begin{algorithm}
 	\KwIn{Undirected graph $G=(V,E)$}
 	\KwOut{Find a cut $(S,V\setminus S)$ such that $|\dl(S)|$ is minimum}
@@ -84,7 +84,7 @@ So we at each round we will pick an edge from the graph uniformly at random and 
 \begin{question}{}{}
 	What is the probability that the above algorithm returns a global min cut?
 \end{question}
-Let $(S,V\setminus S)$ is the global min cut with $|\dl(S)|=k$. Now probability that the algorithm returns $(S,V\setminus S)$ is equal to the probability that none of the edges in $\dl(S)$ is picked. So let $e_1,\dots, e_{n-2}$ are the edges that are picked in the $n-2$ iterations of the algorithm. We need to calculate $\bbP[e_i\notin \dl(S),\ \forall\ i\in[n-2]]$
+Let $(S,V\setminus S)$ be the global min cut with $|\dl(S)|=k$. Now probability that the algorithm returns $(S,V\setminus S)$ is equal to the probability that none of the edges in $\dl(S)$ is picked. So let $e_1,\dots, e_{n-2}$ be the edges that are picked in the $n-2$ iterations of the algorithm. We need to calculate $\bbP[e_i\notin \dl(S),\ \forall\ i\in[n-2]]$
 \begin{lemma}{}{}
 	$\bbP[e_1\notin \dl(S)]\geq 1-\frac2n$
 \end{lemma}
@@ -104,11 +104,11 @@ Hence we have \begin{align*}
 	                     & = \frac2{n(n-1)}=\dfrac{1}{\binom{n}{2}}=O\lt(\frac1{n^2}\rt)
 \end{align*}
 
-So we run the above algorithm $2n^2\log n$ times then take the cut which gives minimum size. Then we have \begin{align*}
+So we run the above algorithm $4n^2\log n$ times then take the cut which gives minimum size. Then we have \begin{align*}
 	\bbP[\text{Succeeds}] & =1-\bbP[\text{All $4n^2\log n$ runs fails}] \\
 	                      & \geq 1- \lt(1-\frac2{n^2}\rt)^{4n^2\log n}  \\
-	                      & \geq 1-\exp\lt[-\frac2{n^2}2n^2\log n\rt]   \\
-	                      & = 1-\frac1{n^4}
+	                      & \geq 1-\exp\lt[-\frac2{n^2}4n^2\log n\rt]   \\
+	                      & = 1-\frac1{n^8}
 \end{align*}
 
 Hence, this gives a much higher probability of success. So our final algorithm is
@@ -118,7 +118,7 @@ Hence, this gives a much higher probability of success. So our final algorithm i
 	\Begin{
 		$S\longleftarrow \emptyset$\;
 		$cutEdgeSize\longleftarrow|E|$\;
-		\For{$i\in[2n^2\log n]$}{
+		\For{$i\in[4n^2\log n]$}{
 			$H\longleftarrow G$\;
 			\For{$j=1,\dots, n-2$}{
 				$e\longleftarrow $Picked uniformly at random from $E$\;
@@ -135,7 +135,7 @@ Hence, this gives a much higher probability of success. So our final algorithm i
 	\caption{Multiple run of Karger's GMC Algorithm}
 \end{algorithm}
 \section{Karger-Stein Algorithm}
-In Karger's algorithm the probability of getting a min cut is low because in later stages the probability of picking an edge from a min-cut is high because $$\bbP[e_i\in \dl(S)\mid e_1,\dots,e_{i-1}\notin \dl(S)]  \leq \frac{2}{n-i+1}\implies \bbP[e_1,\dots, e_i\notin \dl(S)]\geq \frac{\binom{n-i}2}{\binom{n}{2}}$$  If the above probability is at least $\frac12$ then $2(n-i)^2\geq n^2\implies n-i\geq \frac{n}{\sqrt{2}}$. Hence, $i$ can't be too high.
+This section draws on \cite{Nikolov_2020_KargerStein_NOTES}. In Karger's algorithm the probability of getting a min cut is low because in later stages the probability of picking an edge from a min-cut is high because $$\bbP[e_i\in \dl(S)\mid e_1,\dots,e_{i-1}\notin \dl(S)]  \leq \frac{2}{n-i+1}\implies \bbP[e_1,\dots, e_i\notin \dl(S)]\geq \frac{\binom{n-i}2}{\binom{n}{2}}$$  If the above probability is at least $\frac12$ then $2(n-i)^2\geq n^2\implies n-i\geq \frac{n}{\sqrt{2}}$. Hence, $i$ can't be too high.
 
 So instead of running the entire algorithm $\tdO(n^2)$ times we can just run the later stages multiple times. So after $i\leq n-\frac{n}{\sqrt{2}}-1$ iterations of Karger's GMC algorithm we have $$\bbP[e_1,\dots, e_i\notin\dl(S)]\geq \frac{(n-i)(n-i-1)}{n(n-1)}\geq \frac{n^2}{2n(n-1)}\geq \frac12$$ from \lmref{prob-min-cut}. We also have the following lemma:
 \begin{lemma}{}{}
@@ -149,13 +149,13 @@ Now fix an $i\leq n-2$. Let $l=n-i+1$. Then For $j\leq n-\frac{l}{\sqrt{2}}-1$ w
 		\If{$|V|=2$}{\Return{Any vertex of $V$}}
 		Run Karger's GMC Algorithm on $H$ for $n-\frac{n}{\sqrt{2}}-1$ iterations.\;
 		Let $H$ be the resulting multigraph.\;
-		$S_1\longleftarrow \textsc{KS-Algorithm}($H$)$\;
-		$S_2\longleftarrow \textsc{KS-Algorithm}($H$)$\;
+		$S_1\longleftarrow \textsc{KS-Algorithm}(H)$\;
+		$S_2\longleftarrow \textsc{KS-Algorithm}(H)$\;
 		\Return{$\arg\min\{|S_i|\colon i\in[2]\}$}
 	}
 	\caption{KS-Algorithm}
 \end{algorithm}
 
-Let $p(n)$ the probability of success for KS-Algorithm for a graph with $n$ vertices. Then probability of not picking an edge until $\frac{n}{\sqrt{2}}+1$ nodes remain is $\geq \frac12$ as we have calculated above. Now the resulting graph has $\frac{n}{\sqrt{2}}+1$ nodes. Hence, probability that  $\textsc{KS-Algorithm}($H$)$ returns the min-cut is at least $\frac{1}2p\lt(\frac{n}{\sqrt{2}}+1\rt)$. Therefore, $$\bbP[\text{At least one of the run $\textsc{KS-Algorithm}($H$)$ returns the min cut}]\geq 1-\lt(1-\frac{1}2p\lt(\frac{n}{\sqrt{2}}+1\rt)\rt)^2$$Therefore we have $$p(n)\geq 1-\lt(1-\frac{1}2p\lt(\frac{n}{\sqrt{2}}+1\rt)\rt)^2$$Solving this recursion relation we have $p(n)\geq \frac1{\log n}$. Hence, to succeed with high probability we need to run $2\log ^2n$ times. 
+Let $p(n)$ the probability of success for KS-Algorithm for a graph with $n$ vertices. Then probability of not picking an edge until $\frac{n}{\sqrt{2}}+1$ nodes remain is $\geq \frac12$ as we have calculated above. Now the resulting graph has $\frac{n}{\sqrt{2}}+1$ nodes. Hence, probability that  $\textsc{KS-Algorithm}(H)$ returns the min-cut is at least $\frac{1}2p\lt(\frac{n}{\sqrt{2}}+1\rt)$. Therefore, $$\bbP[\text{At least one of the run $\textsc{KS-Algorithm}(H)$ returns the min cut}]\geq 1-\lt(1-\frac{1}2p\lt(\frac{n}{\sqrt{2}}+1\rt)\rt)^2$$Therefore we have $$p(n)\geq 1-\lt(1-\frac{1}2p\lt(\frac{n}{\sqrt{2}}+1\rt)\rt)^2$$Solving this recursion relation we have $p(n)\geq \frac1{\log n}$. Hence, to succeed with high probability we need to run $2\log ^2n$ times. 
 
 Now For each run of the KS-Algorithm we have the recursion relation $$T(n)\geq 2T\lt(\frac{n}{\sqrt{2}}+1\rt)+O(n^2)$$Solving the recursion relation we have $T(n)=O(n^2\log n)$. Therefore, the time complexity of the total running time is $O(n^2\log ^3n)$.
