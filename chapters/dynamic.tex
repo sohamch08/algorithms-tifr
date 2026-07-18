@@ -1,4 +1,5 @@
 \chapter{Dynamic Programming}
+This chapter also draws on \cite{Erickson_2019_DynamicProgramming_NOTES}.
 \dfnc[dynamic-prog]{Dynamic Programming}{Dynamic Programming has 3 components:\begin{enumerate}
 		\item {Optimal Substructure}: Reduce problem to smaller independent problems
 		\item {Recursion}: Use recursion to solve the problems by solving smaller independent problems
@@ -11,7 +12,7 @@
 	\problemquestion{Given an array of distinct integers find the longest increasing subsequence i.e. return maximum size set $S\subseteq[n]$ such that $\forall\ i,j\in S$, $i<j\implies a_i<a_j$}
 \end{algoprob}
 \subsection{\texorpdfstring{$O(n^2)$}{O(n2)} Time Algorithm}
-Given $A=(a_1,\dots, a_n)$ first we will create a $n$-length array where $i^{th}$ entry stores the length and longest increasing subsequence ending at $a_i$. Certainly we have the following recursion relation$$\prb{LIS}(k)=1+\max\limits_{\substack{j<k,\  a_j<a_k}}\{\prb{LIS}(j)\}$$since if a subsequence $S\subseteq [n]$ is the longest increasing subsequence ending at $a_k$ then certainly $S-\{k\}$ is the longest increasing subsequence which ends at $a_j<a_k$ for some $j<k$. Hence, in the table we start with 1st position and using the recursion relation we fill the table from left. And after the table is filled we look for which entry of the table has maximum length. So the algorithm will be following:
+Given $A=(a_1,\dots, a_n)$ first we will create a $n$-length array where $i^{th}$ entry stores the length of the longest increasing subsequence ending at $a_i$. Certainly we have the following recursion relation$$\prb{LIS}(k)=1+\max\limits_{\substack{j<k,\  a_j<a_k}}\{\prb{LIS}(j)\}$$since if a subsequence $S\subseteq [n]$ is the longest increasing subsequence ending at $a_k$ then certainly $S-\{k\}$ is the longest increasing subsequence which ends at $a_j<a_k$ for some $j<k$. Hence, in the table we start with 1st position and using the recursion relation we fill the table from left. And after the table is filled we look for which entry of the table has maximum length. So the algorithm will be following:
 
 \begin{algorithm}[H]
 	\SetKwComment{Comment}{// }{}
@@ -21,10 +22,10 @@ Given $A=(a_1,\dots, a_n)$ first we will create a $n$-length array where $i^{th}
 	\Begin{
 	Create an array $T$ of length $n$\;
 	\For{$i\in[n]$}{
-	$T[i][1]\longleftarrow 1+\max\{T[j][1]\colon j<k,\ a_j<a_k\}$\Comment*{Finds $\prb{LIS}[i]$}
+	$T[i][1]\longleftarrow 1+\max\{T[j][1]\colon j<i,\ a_j<a_i\}$\Comment*{Finds $\prb{LIS}[i]$}
 $T[i][2]\longleftarrow T\big[T[i][1]-1\big][2]$
 }	
-$Index\longleftarrow \max \{T[j][1]\colon j\in[n]\}$\;
+$Index\longleftarrow \arg\max \{T[j][1]\colon j\in[n]\}$\;
 \Return{$T[Index]$}
 }
 \caption{\prb{LIS}$(A)$}
@@ -51,8 +52,8 @@ So we will construct an increasing subsequence by gradually where each step this
 \Begin{
 	Create an array $T$ of length $n$ with all entries $0$\;
 	Create an array $M$ of length $n$\;
-	\For{$i=1,\dots, n$}{$M[i]\longleftarrow \infty$}	
-	\For{$i=1,\dots,n$}{
+	\For{$i\in[n]$}{$M[i]\longleftarrow \infty$}
+	\For{$i\in[n]$}{
 		$k\longleftarrow $Find the smallest index such that $M[k]\geq a_i$ using \prb{Binary-Search}\;
 		$M[k]\longleftarrow a_i$\;
 		$T[i]\longleftarrow M[k-1]$\Comment*{Pointer to the previous element of the sequence}
@@ -113,7 +114,7 @@ Now only the case when $k=t$ is remaining. If $S^{i+1}[k]$ does not store the sm
 \end{algoprob}
 
 So let $T$ be the optimal binary search tree with $a_k$ as its root for some $k\in[n]$. Let $T_l$ and $T_r$ denote the tree rooted at the left child and right child of $a_k$ in $T$ respectively. Then: \begin{align*}
-	\prb{Cost}(T) & = p_k+ {\sum_{i<k}p_i\lt(1+height\st_{T_l}(a_i)\rt)}+{\sum_{i>k}p_i\lt(1+height\st_{T_r}(a_i)\rt)} = \sum_{i=1}^n p_i+\underbrace{\sum_{i<k}p_i \cdot height\st_{T_l}(a_i)}_{\prb{Cost}(T_l)}+\underbrace{\sum_{i>k}p_i \cdot height\st_{T_l}(a_i)}_{\prb{Cost}(T_r)}
+	\prb{Cost}(T) & = p(a_k)+ {\sum_{i<k}p(a_i)\lt(1+height\st_{T_l}(a_i)\rt)}+{\sum_{i>k}p(a_i)\lt(1+height\st_{T_r}(a_i)\rt)} = \sum_{i=1}^n p(a_i)+\underbrace{\sum_{i<k}p(a_i) \cdot height\st_{T_l}(a_i)}_{\prb{Cost}(T_l)}+\underbrace{\sum_{i>k}p(a_i) \cdot height\st_{T_r}(a_i)}_{\prb{Cost}(T_r)}
 \end{align*}
 In general we will use the notation $\prb{OPTCost}(i,k)=\prb{Cost}(T_i^k)$ where $T_i^k$ is the optimal binary tree of the subarray $A[i\dots k]$ for any $i\leq k\leq n$.  Therefore, we arrive at the following recurrence relation $$\prb{OPTCost}(i,k)=\begin{cases}
 	0&\text{when $i>k$}\\
@@ -127,7 +128,7 @@ So the algorithm for constructing the optimal binary search tree is following:
 \KwIn{A sorted array $A=(a_1,\dots, a_n)$ of search keys and an array of their probability distributions $P=(p(a_1),\dots, p(a_n))$}
 \KwOut{Binary Tree $T$ with the minimum search cost, $\prb{Cost}(T)=\sum\limits_{i=1}^np(a_i)\cdot height\st_T(a_i)$}
 \Begin{
-	\For{$i=1,\dots, n$}{$\prb{OPTCost}[i,i]\longleftarrow (p(a_i),a_i)$, 
+	\For{$i\in[n]$}{$\prb{OPTCost}[i,i]\longleftarrow (p(a_i),a_i)$,
 	$\prb{OPTCost}[0,i]\longleftarrow (0,None)$
 }	
 	\For{$d=2,\dots, n$}{
@@ -138,9 +139,9 @@ So the algorithm for constructing the optimal binary search tree is following:
 				\If{$minval>newval$}{$minval\longleftarrow newval$\;
 				$Index\longleftarrow k$}
 			}
-			$\prb{OPTCost}[i,i+d-1]\longleftarrow \lt(minval+\sum\limits_{k=1}^{i+d-1}p(a_k), k\rt)$\;
-			$a_k.left\longleftarrow \prb{OPTCost}[i,k-1][2]$\;
-			$a_k.right\longleftarrow \prb{OPTCost}[k+1,i+d-1][2]$
+			$\prb{OPTCost}[i,i+d-1]\longleftarrow \lt(minval+\sum\limits_{j=i}^{i+d-1}p(a_j), Index\rt)$\;
+			$a_{Index}.left\longleftarrow \prb{OPTCost}[i,Index-1][2]$\;
+			$a_{Index}.right\longleftarrow \prb{OPTCost}[Index+1,i+d-1][2]$
 					
 	}
 }
