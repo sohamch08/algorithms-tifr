@@ -9,7 +9,7 @@ In \autoref{greedy:max-matching} we saw how to find a maximal matching in  a gra
 
 First we will solve finding maximum matching in bipartite graphs first. Then we will extend the algorithm to general graphs.
 \section{Bipartite Matching}
-So in this section we will study the following problem:
+This section draws on \cite{Garg_2013_BipartiteMatching_NOTES}. So in this section we will study the following problem:
 \begin{algoprob}
 	\problemtitle{Bipartite Maximum Matching}
 	\probleminput{Graph  $G=(L\cup R,E)$}
@@ -22,7 +22,7 @@ One approach to find a maximum matching is by using \hyperref[max-flow]{max-flow
 \begin{algorithm}\DontPrintSemicolon
 	\KwIn{$G=(L\cup R,E)$ bipartite graph}
 	\KwOut{Find a maximum matching}
-	\Begin{$V\longleftarrow A\cup B\cup \{s,t\}$\;
+	\Begin{$V\longleftarrow L\cup R\cup \{s,t\}$\;
 	$E'\longleftarrow E$\;
 	\For{$v\in L$}{$E'\longleftarrow E'\cup \{(s,v)\}$
 	}
@@ -37,12 +37,12 @@ One approach to find a maximum matching is by using \hyperref[max-flow]{max-flow
 \end{algorithm}
 
 \begin{lemma}{}{}
-	There exists a max-flow of value $k$ in the modified graph $G'=(V,E')$ if and only there is a matching of size $k$
+	There exists a max-flow of value $k$ in the modified graph $G'=(V,E')$ if and only if there is a matching of size $k$
 \end{lemma}
 \begin{proof}
-	Suppose $G'$ has a matching $M$ of size $k$. Let $M=\{(u_i,v_i)\colon i\in[k]\}$ where $u_i\in L$ and $v_i\in R$ for all $i\in[k]$. Then we have the flow $f$, $f(s,u_i)=f(u_i,v_i)=f(v_i,t)=1$ for all $i\in[k]$. This flow has value $k$.
+	Suppose $G$ has a matching $M$ of size $k$. Let $M=\{(u_i,v_i)\colon i\in[k]\}$ where $u_i\in L$ and $v_i\in R$ for all $i\in[k]$. Then we have the flow $f$, $f(s,u_i)=f(u_i,v_i)=f(v_i,t)=1$ for all $i\in[k]$. This flow has value $k$.
 
-	Now suppose there is a flow $f$ of value $k$. Since each edge has capacity $1$ then either an edge has flow $1$ or it has $0$ flow. Since value of flow is $k$ there are exactly $k$ edges outgoing from $s$ with positive flow. Let the edges are $(s,u_i)$ for $i\in[k]$. Now from each $u_i$ there is exactly one edge going out which has positive flow. Now if $\exs\ i\neq j\in[k]$ such that $\exs\ v\in R$, $f(u_i,v)=(u_j,v)=1$ then $f(v,t)=2$ but $c_{v,t}=1$. So this is not possible. Therefore, the edges going out from each $u_i$ goes to distinct vertices. These edges now form a matching of size $k$.
+	Now suppose there is a flow $f$ of value $k$. Since each edge has capacity $1$ then either an edge has flow $1$ or it has $0$ flow. Since value of flow is $k$ there are exactly $k$ edges outgoing from $s$ with positive flow. Let the edges are $(s,u_i)$ for $i\in[k]$. Now from each $u_i$ there is exactly one edge going out which has positive flow. Now if $\exs\ i\neq j\in[k]$ such that $\exs\ v\in R$, $f(u_i,v)=f(u_j,v)=1$ then $f(v,t)=2$ but $c_{v,t}=1$. So this is not possible. Therefore, the edges going out from each $u_i$ goes to distinct vertices. These edges now form a matching of size $k$.
 \end{proof}
 
 Therefore, the algorithm successfully returns a maximum matching of the bipartite graph. But we don't know any algorithm for finding maximum matching in general graphs using max-flow. In the next algorithm we will use something called Augmenting paths to find a maximum matching which we will extend to general graphs.
@@ -79,11 +79,11 @@ Now we will show that given $G$ and $M$ which is not maximum then we can find an
 			$u\longleftarrow\prb{Dequeue}(Q)$\;
 			\If{$u.\emph{mark}==\emph{even}$}{
 				\For{$(u,w)\in E\setminus M$}{
-					\If{$w.\emph{mark}==\prb{Null}$}{\prb{Enqueue}$(Q,w)$\; $w.\emph{mark}\longleftarrow \emph{odd}$\;  $w.p\longleftarrow u$}
+					\If{$w.\emph{mark}==\textsc{Null}$}{\prb{Enqueue}$(Q,w)$\; $w.\emph{mark}\longleftarrow \emph{odd}$\;  $w.p\longleftarrow u$}
 				}
 			}
 			\If{$u.\emph{mark}==\emph{odd}$}{
-				\If{$\exs\ (u,w)\in M$ and $w.\emph{mark}==\textsc{Null}$}{$w.mark\longleftarrow \emph{even}$\; $w.p\longleftarrow u$\; \textsc{Enqueue}$(Q,w)$}
+				\If{$\exs\ (u,w)\in M$ and $w.\emph{mark}==\textsc{Null}$}{$w.\emph{mark}\longleftarrow \emph{even}$\; $w.p\longleftarrow u$\; \textsc{Enqueue}$(Q,w)$}
 				\Else{Print ``$v\rightsquigarrow u$ augmenting path found"}
 			}
 			\caption{\prb{AUTree}$(Q)$}
@@ -202,7 +202,7 @@ Now from the tree $T$ we partition the vertices of $T$ into the even marked vert
 	Suppose we start the algorithm from an exposed vertex $v$. Suppose there is no augmenting path from $v$ and let the tree formed by the algorithm is $T$. Then $|L_T|=|R_T|+1$.
 \end{lemma}
 \begin{proof}
-	Since there is no augmenting path the graph all the leaves of $T$ are even vertices. Otherwise, the leaves are odd vertices and then all of them have to be matched. If not then there will exists an augmenting path. Therefore, all the leaves of $T$ are even vertices. Now since the vertices in $L_T$ are even vertices and all even vertices except $v$ are matched to unique odd vertex in $R_T$ we have $|L_T|=|R_T|+1$.
+	Since there is no augmenting path in the graph, all the leaves of $T$ are even vertices. Otherwise, the leaves are odd vertices and then all of them have to be matched. If not then there will exists an augmenting path. Therefore, all the leaves of $T$ are even vertices. Now since the vertices in $L_T$ are even vertices and all even vertices except $v$ are matched to unique odd vertex in $R_T$ we have $|L_T|=|R_T|+1$.
 \end{proof}
 
 Now suppose $M$ is a matching. Let $L'=\{v_1,\dots, v_k\}\subseteq L$ are unmatched vertices. Therefore, $|M|=|L|-k$. Then consider the following algorithm:
@@ -216,7 +216,7 @@ Now suppose $M$ is a matching. Let $L'=\{v_1,\dots, v_k\}\subseteq L$ are unmatc
 	$v_i$ is not in $T_j$ for any $j<i$ because otherwise we would have found an augmenting path in $T_j$.
 \end{observation}
 
-Now $L_{T_i}$ for all $i\in[k]$ are disjoint and $R_{T_i}$ for all $i\in[k]$ are disjoint. If $G$ had no augmenting path from $v_i$ for all $i\in[k]$ then there are no augmenting paths in $G\setminus\lt(\bigcup\limits_{i=1}^{j}T_i\rt)$ for all $j\in[k-1]$ from $v_{j+1}$. Therefore, by \lmref{ltrt1} we have $|L_{T_i}|=|R_{T_i}|+1\ \forall\ i\in[k]$. Hence, we have $$\sum\limits_{i=1}^k |L_{T_i}|=\sum_{i=1}^K (|R_{T_i}|+1)\implies\lt| \bigcup_{i=1}^k L_{T_i}\rt|=\lt|\bigcup_{i=1}^k R_{T_i}\rt|+k$$Now by \lmref{neigborevenisodd}, $N(L_{T_{j+1}})=R_{T_{j+1}}$ for all $j\in[k-1]$ in $G\setminus\lt(\bigcup\limits_{i=1}^{j}T_i\rt)$. Hence, $$N(L_{T_j})\subseteq \bigcup\limits_{i=1}^jR_{T_i}\implies N\lt( \bigcup\limits_{i=1}^k L_{T_i} \rt)=\bigcup\limits_{i=1}^kR_{T_i}$$But $\lt| \bigcup\limits_{i=1}^k L_{T_i}\rt|=\lt|\bigcup\limits_{i=1}^k R_{T_i}\rt|+k$. Therefore, any matching of $\bigcup\limits_{i=1}^kL_{T_i}$ must leave at least $k$ vertices unmatched. Now all the vertices in $L\setminus \lt(\bigcup\limits_{i=1}^kL_{T_i}\rt)$ with $R\setminus \lt(\bigcup\limits_{i=1}^kR_{T_i}\rt)$ and vice versa. Therefore, any matching of $L$ must leave at least $k$ vertices unmatched. Since $M$ is a matching such that exactly $k$ vertices are unmatched. $M$ is a maximum matching. Therefore, if there is no augmenting path in $G$ then $M$ is a maximum matching.
+Now $L_{T_i}$ for all $i\in[k]$ are disjoint and $R_{T_i}$ for all $i\in[k]$ are disjoint. If $G$ had no augmenting path from $v_i$ for all $i\in[k]$ then there are no augmenting paths in $G\setminus\lt(\bigcup\limits_{i=1}^{j}T_i\rt)$ for all $j\in[k-1]$ from $v_{j+1}$. Therefore, by \lmref{ltrt1} we have $|L_{T_i}|=|R_{T_i}|+1\ \forall\ i\in[k]$. Hence, we have $$\sum\limits_{i=1}^k |L_{T_i}|=\sum_{i=1}^k (|R_{T_i}|+1)\implies\lt| \bigcup_{i=1}^k L_{T_i}\rt|=\lt|\bigcup_{i=1}^k R_{T_i}\rt|+k$$Now by \lmref{neigborevenisodd}, $N(L_{T_{j+1}})=R_{T_{j+1}}$ for all $j\in[k-1]$ in $G\setminus\lt(\bigcup\limits_{i=1}^{j}T_i\rt)$. Hence, $$N(L_{T_j})\subseteq \bigcup\limits_{i=1}^jR_{T_i}\implies N\lt( \bigcup\limits_{i=1}^k L_{T_i} \rt)=\bigcup\limits_{i=1}^kR_{T_i}$$But $\lt| \bigcup\limits_{i=1}^k L_{T_i}\rt|=\lt|\bigcup\limits_{i=1}^k R_{T_i}\rt|+k$. Therefore, any matching of $\bigcup\limits_{i=1}^kL_{T_i}$ must leave at least $k$ vertices unmatched. Now all the vertices in $L\setminus \lt(\bigcup\limits_{i=1}^kL_{T_i}\rt)$ can be matched with $R\setminus \lt(\bigcup\limits_{i=1}^kR_{T_i}\rt)$ and vice versa. Therefore, any matching of $L$ must leave at least $k$ vertices unmatched. Since $M$ is a matching such that exactly $k$ vertices are unmatched. $M$ is a maximum matching. Therefore, if there is no augmenting path in $G$ then $M$ is a maximum matching.
 
 We also showed before that if $M$ is a maximum matching then there is no augmenting path in $G$. Therefore, we have the following theorem:
 \begin{Theorem}{Berge's Theorem}{bergesthm}
@@ -243,7 +243,7 @@ Therefore, if we start with any matching and each time we find an augmenting pat
 		}
 	}
 \end{algorithm}
-Since every time the size of the maximal matching is increased by at least 1. The total number of iterations the algorithm takes to output the maximal matching is $O(n)$ where $n$ is the number of vertices in $G$.  In each iteration it calls the \prb{Find-Augmenting-Path} algorithm which takes the time same as time taken in \prb{BFS}. Hence, \prb{Find-Augmenting-Path} takes $O(m+n)$ time. Therefore, the \prb{BP-Maximum-Matching} algorithm takes $O(n(n+m))$ time.
+Since every time the size of the matching is increased by at least 1. The total number of iterations the algorithm takes to output the maximum matching is $O(n)$ where $n$ is the number of vertices in $G$.  In each iteration it calls the \prb{Find-Augmenting-Path} algorithm which takes the time same as time taken in \prb{BFS}. Hence, \prb{Find-Augmenting-Path} takes $O(m+n)$ time. Therefore, the \prb{BP-Maximum-Matching} algorithm takes $O(n(n+m))$ time.
 
 \subsection{Using Matrix Scaling}
 Here we will show a new algorithm for deciding if a bipartite graph has a perfect matching using matrix scaling. The paper which we will follow is  \cite{LinialSamorodnitskyWigderson_1998_Ads_CONF}
@@ -254,7 +254,7 @@ Here we will show a new algorithm for deciding if a bipartite graph has a perfec
 	\problemquestion{Decide if $G$ has a perfect matching or not.}
 \end{algoprob}
 
-Suppose $G=(L\cup R,E)$ a bipartite graph. If  bipartite adjacency matrix of the graph $G$ is $A$ then the permanent of the matrix $A$, $$per(A)=\sum\limits_{\sg\in S_n}\prod_{i=1}^n x_{i,\sg(i)}$$ counts the number of perfect matchings in $G$. So we want to check if for a given bipartite graph $(L\cup R,E)$, $per(A)>0$ or not where $A$ is the bipartite adjacency matrix. Now there is a necessary and sufficient condition for existence of perfect matching in a bipartite graph which is called Hall's condition.
+Suppose $G=(L\cup R,E)$ a bipartite graph. If  bipartite adjacency matrix of the graph $G$ is $A$ then the permanent of the matrix $A$, $$per(A)=\sum\limits_{\sg\in S_n}\prod_{i=1}^n x_{i,\sg(i)}$$ counts the number of perfect matchings in $G$. So we want to check if for a given bipartite graph $(L\cup R,E)$, $per(A)>0$ or not where $A$ is the bipartite adjacency matrix. Now there is a necessary and sufficient condition for existence of perfect matching in a bipartite graph which is called Hall's Condition.
 \begin{Theorem}{Hall's Condition}{}
 	A bipartite graph $G=(L\cup R,E)$ has an $L$-perfect matching if and only if $\forall $ $S\subseteq L$, $|S|\leq |N(S)|$ where $N(S)=\{v\in R\colon \exs\ u\in L,\ (u,v)\in E\}$
 \end{Theorem}
@@ -268,15 +268,15 @@ Suppose $G=(L\cup R,E)$ a bipartite graph. If  bipartite adjacency matrix of the
 
 	Now it suffices to prove that $|X|>|Y|$. Now let $y\in Y$. Suppose $u\rightsquigarrow x'\to y$ be the $M$-alternating path. If $y$ is not matched then we could increase the matching by taking the odd edges of the path and thus obtain a matching with larger size than $M$. But $M$ is maximum matching. Hence, $y$ is matched. Therefore, we can extend the path by taking the matching edge incident on $y$ and go the vertex $x''\in L$ i.e. the new $M$-alternating path becomes $u\rightsquigarrow x'\to y\to x''$ to have an $M$-alternating path $u\rightsquigarrow x''$. So $|X|>|Y|$.
 
-	Therefore, we obtained a set of vertices $X\subseteq Y$ such that $|X|>|Y|\geq N(X)|$. This contradicts the assumption. Hence, contradiction. Therefore, $G$ has an $L$-perfect matching.
+	Therefore, we obtained a set of vertices $X\subseteq L$ such that $|X|>|Y|\geq |N(X)|$. This contradicts the assumption. Hence, contradiction. Therefore, $G$ has an $L$-perfect matching.
 \end{proof}
 
-We will use hall's condition on the adjacency matrix to check if $per(A)$ is positive or not. Now multiplying a row or a column of a matrix by some constant $c$ also multiplies the permanent of the matrix by $c$ as well. In fact if $d_1,d_2\in\bbR_+^n$ and $D_1=diag(d_1)$ and $D_2=diag(D_2)$  then $per(D_1AD_2)=\lt(\prod\limits_{i=1}^nd_{1_i}\rt)\lt(\prod\limits_{i=1}^nd_{2_i}\rt)per(A)$. So we can scale our original matrix $A$ to obtain a different matrix $B$ and from $B$ we can approximate $per(A)$ by approximating $per(B)$. A natural strategy is to seek an efficient algorithm for scaling $A$ to a doubly stochastic $B$.
+We will use Hall's Condition on the adjacency matrix to check if $per(A)$ is positive or not. Now multiplying a row or a column of a matrix by some constant $c$ also multiplies the permanent of the matrix by $c$ as well. In fact if $d_1,d_2\in\bbR_+^n$ and $D_1=diag(d_1)$ and $D_2=diag(d_2)$  then $per(D_1AD_2)=\lt(\prod\limits_{i=1}^nd_{1_i}\rt)\lt(\prod\limits_{i=1}^nd_{2_i}\rt)per(A)$. So we can scale our original matrix $A$ to obtain a different matrix $B$ and from $B$ we can approximate $per(A)$ by approximating $per(B)$. A natural strategy is to seek an efficient algorithm for scaling $A$ to a doubly stochastic $B$.
 \begin{Definition}{Doubly Stochastic Matrix}{}
 	A matrix $M\in\bbR^{m\times m}$ is doubly stochastic if entries are non-negative and each row and column sum to $1$.
 \end{Definition}
 
-First we will show that Hall's Condition holds for doubly stochastic matrix. First let's see what it means for a matrix to satisfy hall's condition. A matrix with all entries non-negative holds Hall's Condition if for all $S\subseteq [n]$ if $T=\{i\in [n]\colon \exs\ j\in S,\ A(i,j)\neq 0\}$ then $|T|\geq |S|$. This also corresponds to the bipartite adjacency matrix satisfying the hall's condition since for any set of rows $S$ the number of columns for which in the $S$ rows at least one entry is non-zero should be greater than or equal to $|S|$.
+First we will show that Hall's Condition holds for doubly stochastic matrix. First let's see what it means for a matrix to satisfy Hall's Condition. A matrix with all entries non-negative holds Hall's Condition if for all $S\subseteq [n]$ if $T=\{i\in [n]\colon \exs\ j\in S,\ A(i,j)\neq 0\}$ then $|T|\geq |S|$. This also corresponds to the bipartite adjacency matrix satisfying the Hall's Condition since for any set of rows $S$ the number of columns for which in the $S$ rows at least one entry is non-zero should be greater than or equal to $|S|$.
 \begin{lemma}{}{}
 	Hall's Condition holds for doubly stochastic matrix.
 \end{lemma}
@@ -284,18 +284,18 @@ First we will show that Hall's Condition holds for doubly stochastic matrix. Fir
 	Let $M$ be the doubly stochastic matrix. Let $S\subseteq [n]$. So consider the $|S|\times n$ matrix which only consists of the rows in $S$. Call this matrix $M_S^r$. Now suppose $T$ be the set of columns in $M_S^r$ which has nonzero entries. Now consider the $n\times |T|$ matrix which only consists of the columns in $T$. Call this matrix $M_T^c$. Now since $M$ is doubly stochastic we know sum of entries of $M_S^r$ is $|S|$ and sum of entries of $M_T^c$ is $|T|$. Our goal is to show $|S|\leq |T|$. Now since $T$ is the only set of columns which have nonzero columns in $M_S^r$ the elements which contributes to the sum of entries in $M_S^r$ are in the  $T$ columns in $M_S^r$. Since these elements are also present in $M_T^c$ we have $|T|\geq |S|$.
 \end{proof}
 
-Hence, for doubly stochastic matrices the permanent is positive. Now not all matrices are doubly stochastic. And in fact matrices with permanent zero will not be doubly stochastic, so no amount of scaling will make it doubly stochastic. So we will settle for approximately doubly stochastic matrix. In order to make a matrix doubly stochastic first for each row we will divide the row with their row some. Now it becomes row stochastic. Then if it's not approximately doubly stochastic for each column we will divide the column entries with their column sum. But first what $\eps$-approximate doubly stochastic matrix means.
+Hence, for doubly stochastic matrices the permanent is positive. Now not all matrices are doubly stochastic. And in fact matrices with permanent zero will not be doubly stochastic, so no amount of scaling will make it doubly stochastic. So we will settle for approximately doubly stochastic matrix. In order to make a matrix doubly stochastic first for each row we will divide the row with their row sum. Now it becomes row stochastic. Then if it's not approximately doubly stochastic for each column we will divide the column entries with their column sum. But first what $\eps$-approximate doubly stochastic matrix means.
 
 \begin{Definition}{$\eps-$Approximate Doubly Stochastic Matrix}{}
 	A  matrix is $\eps-$approximate doubly stochastic if for each column, the column sum is in $(1-\eps,1+\eps)$ and  for each row, the row sum is in $(1-\eps,1+\eps)$
 \end{Definition}
 
-Now we will show that even for $\eps$-approximate doubly stochastic matrix the hall's condition holds.
+Now we will show that even for $\eps$-approximate doubly stochastic matrix the Hall's Condition holds.
 \begin{lemma}{}{}
-	Halls's Condition holds for $\eps$-approximate doubly stochastic matrix for $\eps<\frac1{10n}$
+	Hall's Condition holds for $\eps$-approximate doubly stochastic matrix for $\eps<\frac1{10n}$
 \end{lemma}
 \begin{proof}
-	Let $M$ is $\eps-$approximate doubly stochastic matrix. Let $S\subseteq [n]$. So consider the $|S|\times n$ matrix which only consists of the rows in $S$. Call this matrix $M_S^r$. Now suppose $T$ be the set of columns in $M_S^r$ which has nonzero entries. Now consider the $n\times |T|$ matrix which only consists of the columns in $T$. Call this matrix $M_T^c$. Now the sum of entries in $M_S^r$ is $\geq |S|(1-\eps)$ and sum of entries in $M_T^c$ is $\leq |T|(1-\eps)$. Now since $T$ is the only set of columns which have nonzero columns in $M_S^r$ the elements which contributes to the sum of entries in $M_S^r$ are in the  $T$ columns in $M_S^r$. Since these elements are also present in $M_T^c$ we have $||T|(1+\eps)\geq |S|(1-\eps)$. Therefore we have $$|T|\geq |S|\frac{1-\eps}{1+\eps}=|S|\lt(1-\frac{2\eps}{1+\eps}\rt)\geq |S|(1-2\eps)>|S|\lt(1-\frac1{5n}\rt)\geq |S|\lt(1-\frac1{|S|}\rt)>|S|-1$$Since $T$ is an integer we have $|T|\geq |S|$. Hence the Hall's condition holds.
+	Let $M$ is $\eps-$approximate doubly stochastic matrix. Let $S\subseteq [n]$. So consider the $|S|\times n$ matrix which only consists of the rows in $S$. Call this matrix $M_S^r$. Now suppose $T$ be the set of columns in $M_S^r$ which has nonzero entries. Now consider the $n\times |T|$ matrix which only consists of the columns in $T$. Call this matrix $M_T^c$. Now the sum of entries in $M_S^r$ is $\geq |S|(1-\eps)$ and sum of entries in $M_T^c$ is $\leq |T|(1-\eps)$. Now since $T$ is the only set of columns which have nonzero columns in $M_S^r$ the elements which contributes to the sum of entries in $M_S^r$ are in the  $T$ columns in $M_S^r$. Since these elements are also present in $M_T^c$ we have $||T|(1+\eps)\geq |S|(1-\eps)$. Therefore we have $$|T|\geq |S|\frac{1-\eps}{1+\eps}=|S|\lt(1-\frac{2\eps}{1+\eps}\rt)\geq |S|(1-2\eps)>|S|\lt(1-\frac1{5n}\rt)\geq |S|\lt(1-\frac1{|S|}\rt)>|S|-1$$Since $T$ is an integer we have $|T|\geq |S|$. Hence the Hall's Condition holds.
 \end{proof}
 
 Therefore, permanent of $\eps$-approximate doubly stochastic matrix is also positive. Hence, our algorithm for bipartite perfect matching is:
@@ -317,9 +317,9 @@ Therefore, permanent of $\eps$-approximate doubly stochastic matrix is also posi
 
 In both if conditions we are checking if the matrix is $\eps-$approximate doubly stochastic matrix. The moment it becomes a $\eps-$approximate doubly stochastic matrix we are done.
 
-Now if $G$ doesn't have a perfect matching then we will never reach a $\eps$-approximate doubly stochastic matrix since otherwise Hall's condition will hold, and then we will have that the permanent is positive. So if $G$ doesn't have a perfect matching the algorithm will run in an infinite loop. We only need to check if $G$ has a perfect matching the algorithm returns Yes.
+Now if $G$ doesn't have a perfect matching then we will never reach a $\eps$-approximate doubly stochastic matrix since otherwise Hall's Condition will hold, and then we will have that the permanent is positive. So if $G$ doesn't have a perfect matching the algorithm will run in an infinite loop. We only need to check if $G$ has a perfect matching the algorithm returns Yes.
 
-We will now define a potential function $\Phi\colon \bbZ_0\to \bbR_+$. Let $\sg\in S_n$ such that $a_{i,\sg(i)}\neq 0$ for all $i\in[n]$. Now if an entry of the matrix is nonzero then it is always nonzero since all the entries are non-negative. Now since the scalings are symmetric we will define the potential function for $i^{th}$ scaling (row/column) is $\Phi(i)=\prod\limits_{i=1}^n a_{i,\sg(i)}$. So we have $\Phi(0)=1$ since at first all the entries of the matrix are from $\{0,1\}$. Also, we know $\Phi(t)\leq 1$ for all $t$ since every time we are scaling the matrix. Now $\Phi(1)\geq \frac1{n^n}$ since every row-sum can be at most $n$ so it will be divided by $n$ and therefore $a_{i,\sg(i)}\geq \frac1n$ for all $i\in[n]$. Now to show the while loop stops if $G$ has a perfect matching it suffices to show that $\Phi(t)$ increases by a multiplicative factor. So we have the following lemma.
+We will now define a potential function $\Phi\colon \bbZ_0\to \bbR_+$. Let $\sg\in S_n$ such that $a_{i,\sg(i)}\neq 0$ for all $i\in[n]$. Now if an entry of the matrix is nonzero then it is always nonzero since all the entries are non-negative. Now since the scalings are symmetric we will define the potential function for $t^{th}$ scaling (row/column) is $\Phi(t)=\prod\limits_{i=1}^n a_{i,\sg(i)}$. So we have $\Phi(0)=1$ since at first all the entries of the matrix are from $\{0,1\}$. Also, we know $\Phi(t)\leq 1$ for all $t$ since every time we are scaling the matrix. Now $\Phi(1)\geq \frac1{n^n}$ since every row-sum can be at most $n$ so it will be divided by $n$ and therefore $a_{i,\sg(i)}\geq \frac1n$ for all $i\in[n]$. Now to show the while loop stops if $G$ has a perfect matching it suffices to show that $\Phi(t)$ increases by a multiplicative factor. So we have the following lemma.
 \begin{lemma}{}{bp-matrix-scaling-potential-increase}
 	For all $t$, 	$\Phi(t+1)\geq \Phi(t)(1+\alpha)$ for some $\alpha\in (0,1)$.
 \end{lemma}
@@ -349,18 +349,18 @@ We have $\eps<\frac1{10n}$. Therefore, if $t\geq 200n^4$ then we have $$1\geq \P
 	Suppose $x_1,\dots, x_n\geq 0$ and $\sum\limits_{i=1}^n x_i=n$ and $\sum\limits_{i=1}^n (1-x_i)^2\geq \dl$. Then $\prod\limits_{i=1}^n x_i\leq 1-\frac{\dl}2+o(\dl)$.
 \end{lemma}
 \begin{proof}
-	Denote $\rho_i=x_i-1$. So $\sum\limits_{i=1}^n \rho_i=0$ and $\sum\limits_{i=1}^n \rho^2\geq \dl$. Now $$\log(1+\rho_i)=\sum_{j=1}^{\infty}(-1)^{j-1}\frac{\rho_i^j}{j}\implies \log(1+\rho_i)\leq \rho_i-\frac{\rho_i^2}3+\frac{\rho_i^3}3\implies 1+\rho_i\leq e^{\rho_i-\frac{\rho_i^2}3+\frac{\rho_i^3}3}$$Therefore we have $$\prod_{i=1}^n x_i\leq \exp\lt[\sum_{i=1}^n \rho_i-\sum_{i=1}^n\frac{\rho_i^2}3+\sum_{i=1}^n\frac{\rho_i^3}3\rt]\leq \exp\lt[0-\frac{\dl}2+\frac{\lt(\sum\limits_{i=1}^n\rho_i^2\rt)^{\frac32} }3  \rt]=\exp\lt[-\frac{\dl}2+\frac{\dl^{\frac32}}3  \rt]\leq 1-\frac{\dl}2+o(\dl)$$Therefore we have the lemma.
+	Denote $\rho_i=x_i-1$. So $\sum\limits_{i=1}^n \rho_i=0$ and $\sum\limits_{i=1}^n \rho_i^2\geq \dl$. Now $$\log(1+\rho_i)=\sum_{j=1}^{\infty}(-1)^{j-1}\frac{\rho_i^j}{j}\implies \log(1+\rho_i)\leq \rho_i-\frac{\rho_i^2}3+\frac{\rho_i^3}3\implies 1+\rho_i\leq e^{\rho_i-\frac{\rho_i^2}3+\frac{\rho_i^3}3}$$Therefore we have $$\prod_{i=1}^n x_i\leq \exp\lt[\sum_{i=1}^n \rho_i-\sum_{i=1}^n\frac{\rho_i^2}3+\sum_{i=1}^n\frac{\rho_i^3}3\rt]\leq \exp\lt[0-\frac{\dl}2+\frac{\lt(\sum\limits_{i=1}^n\rho_i^2\rt)^{\frac32} }3  \rt]=\exp\lt[-\frac{\dl}2+\frac{\dl^{\frac32}}3  \rt]\leq 1-\frac{\dl}2+o(\dl)$$Therefore we have the lemma.
 \end{proof}
 
 There is also a survey, \cite{Idel_2016_Aro} on use of matrix scaling in different results.
 
 \section{Matching in General Graphs}
-Here we give a similar algorithm\footnote{I learned this algorithm in both Algorithm course by Umang and Combinatorial Optimization course by Kavitha. So I am mixing their notes here.} for finding maximum matching in general graphs as in the case of bipartite graphs in \autoref{section:bp-augment-path}. We will give a similar characterization for the maximum matching in general graphs. First we will show an extension of Berge's lemma to general graphs.
+This section also draws on \cite{Garg_2013_GeneralMatching_NOTES}. Here we give a similar algorithm\footnote{I learned this algorithm in both Algorithm course by Umang and Combinatorial Optimization course by Kavitha. So I am mixing their notes here.} for finding maximum matching in general graphs as in the case of bipartite graphs in \autoref{section:bp-augment-path}. We will give a similar characterization for the maximum matching in general graphs. First we will show an extension of Berge's lemma to general graphs.
 \begin{Theorem}{Berge's Lemma}{berge-lemma}
-	For any graph $G=(V,E)$, $M\subseteq E$ is a maximal matching if and only if there is no augmenting paths in $G$.
+	For any graph $G=(V,E)$, $M\subseteq E$ is a maximum matching if and only if there is no augmenting paths in $G$.
 \end{Theorem}
 \begin{proof}
-	Suppose $M$ is a maximal matching. Then if $G$ has an augmenting path $p$. Then we can just take the odd edges in $p$ and then replace the edges in $M\cap p$ with those edges i.e. $M\triangle p$ and this is a larger matching than $M$. But this contradicts the maximum property of $M$. Hence, $G$ has no augmenting paths.
+	Suppose $M$ is a maximum matching. Then if $G$ has an augmenting path $p$. Then we can just take the odd edges in $p$ and then replace the edges in $M\cap p$ with those edges i.e. $M\triangle p$ and this is a larger matching than $M$. But this contradicts the maximum property of $M$. Hence, $G$ has no augmenting paths.
 
 	Now we will show that if $M$ is not a maximum matching then $G$ has an augmenting path. So suppose $M$ is not a maximum matching. Let $M'$ is a maximum matching. Then consider the graph $G'=(V,E')$ where $E'=M\triangle M'$. Now every vertex in $V$ has degree $\in \{0,1,2\}$ in $G'$. Hence, the connected components of $G'$ are isolated vertices, paths and cycles. In a path or cycle the edges of $M$ and $M'$ not in both appear alternatively. Therefore, the cycles are even cycles. Since $|M'|>|M|$ there exists a path $p$ such that number $|p\cap M'|>|p\cap M|$. Therefore, the starting and ending edge of $p$ are in $M'$. Hence, $p$ is an augmenting path in $G$.
 \end{proof}
@@ -397,7 +397,7 @@ By the above theorem like in the case of bipartite graphs we will search for aug
 \end{Definition}
 
 \begin{observation}
-	For a flower since the stem is an even augmenting path the base of the blossom is even as well as all the other vertices of the blossom are even.
+	For a flower since the stem is an even $M$-alternating path the base of the blossom is even as well as all the other vertices of the blossom are even.
 \end{observation}
 
 Since blossoms are in the way of getting augmenting paths we want to remove the blossoms from the graph.
@@ -455,7 +455,7 @@ The answer is no. Consider the following example
 		\draw[red, thick, decorate, decoration={snake, segment length=3pt, amplitude=1pt}] (v2) -- (v3);
 
 		% Matching set label
-		\node at (1,-1.3) {$M = \left\{ (u_0, u_1),\, (u_2, u_3) \right\}$};
+		\node at (1,-1.3) {$M = \left\{ (v_0, v_1),\, (v_2, v_3) \right\}$};
 
 		% Arrow to right side
 		\draw[thick, -{Latex}] (4,1) -- (7,1);
@@ -467,10 +467,10 @@ The answer is no. Consider the following example
 			\node[fill=black, circle, inner sep=1.2pt, label=right:$w_1$] (rw1) at (9,0) {};
 			\node[fill=black, circle, inner sep=1.2pt, label=left:$w_2$] (rw2) at (6.3,0) {};
 			\node[fill=black, circle, inner sep=1.2pt, label=left:$w_3$] (rw3) at (6.3,2) {};
-			\node at (7.65, -1.15) {$\mathcal{N} = \left\{ (w_2, b) \right\}$};
+			\node at (7.65, -1.15) {$N = \left\{ (w_2, b) \right\}$};
 			\node at (7.65, -1.6) {$\Downarrow$};
 			\node at (7.65, -2) {
-				$\mathcal{N}' = \left\{ (w_2, u_2),\, (u_3, u_4),\, (u_0, u_1) \right\}$
+				$N' = \left\{ (w_2, u_2),\, (u_3, u_4),\, (u_0, u_1) \right\}$
 			};
 		\end{scope}
 
@@ -592,7 +592,7 @@ Now the algorithm stops if none of the cases 1, 2, or 3 happens. Let $G'=(V',E')
 	When none of the 3 cases holds the matching $M'$ is maximum in $G'$.
 \end{lemma}
 \begin{proof}
-	We will show that $M'$ attains equality in \thmref{tutte-berge-weak} for some subset $S$ of vertices. Since the algorithm stops the $M'$-alternating tree in $G'$ has no blossoms. So the $M'$-alternating tree is a forest. The algorithm marked the vertices of $G'$ as even or odd. Take $S$ be the set of all odd marked vertices. Hence, all the components of $G'-S$ are odd components where each component contains single vertex which is labeled even. So $\textsc{Odd}(G-S)=|V'|-|S|$. Therefore, $\frac{|V'|+|S|-\emph{Odd}(G-S)}2=\frac{|V'|+S|-(|V|-|S|)}2=|S|$. Since all the odd vertices are matched with even vertices in $G'$  we have $|S|=|M'|$. Hence, $|M'|=\frac{|V|+|S|-\emph{Odd}(G-S)}2$. Therefore, $M'$ is a maximum matching in $G'$.
+	We will show that $M'$ attains equality in \thmref{tutte-berge-weak} for some subset $S$ of vertices. Since the algorithm stops the $M'$-alternating tree in $G'$ has no blossoms. So the $M'$-alternating tree is a forest. The algorithm marked the vertices of $G'$ as even or odd. Take $S$ be the set of all odd marked vertices. Hence, all the components of $G'-S$ are odd components where each component contains single vertex which is labeled even. So $\emph{Odd}(G'-S)=|V'|-|S|$. Therefore, $\frac{|V'|+|S|-\emph{Odd}(G'-S)}2=\frac{|V'|+|S|-(|V'|-|S|)}2=|S|$. Since all the odd vertices are matched with even vertices in $G'$  we have $|S|=|M'|$. Hence, $|M'|=\frac{|V'|+|S|-\emph{Odd}(G'-S)}2$. Therefore, $M'$ is a maximum matching in $G'$.
 \end{proof}
 Let the algorithm performs $k$ blossom shrinking. Let $B_1,\dots, B_k$ are the blossoms. And let $M_i$ be the corresponding matching. $i=0$ corresponds to the original graph. Let $G_i=(V_i,E_i)$ be the graph after $i^{th}$ blossom shrinking. So $G_0=G$ and $G_k$ is the final graph after the algorithm stops. The above lemma shows that $M_k$ is a maximum matching in $G_k$. We will show that if we unshrink the blossoms one at a time in the reverse order of shrinking then we will get a maximum matching.
 \begin{lemma}{}{}
