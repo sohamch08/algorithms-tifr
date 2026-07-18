@@ -4,7 +4,7 @@
 	\probleminput{Weighted undirected graph $G=(V,E)$ and weights of edges $W=\{w_e\in\bbZ_0\colon e\in E\}$.}
 	\problemquestion{Find a spanning tree $T\subseteq E$ such that $\sum\limits_{e\in T}w_e$ is minimum.}
 \end{algoprob}
-In this chapter we will discuss this problem. We will first discuss the Kruskal's algorithm which gives a greedy solution to the problem. Then we will discuss the data structure that we can use to implement the Kruskal's algorithm efficiently. We assume the graph is connected otherwise the algorithm can use a \textsc{DFS} to check connectivity.
+In this chapter we will discuss this problem. We will first discuss Kruskal's Algorithm which gives a greedy solution to the problem. Then we will discuss the data structure that we can use to implement Kruskal's Algorithm efficiently. We assume the graph is connected otherwise the algorithm can use a \textsc{DFS} to check connectivity. The Union-Find data structure sections also draw on \cite{HarPeled_2018_UnionFind_NOTES}.
 \section{Kruskal's Algorithm}
 \begin{center}
 	\hspace*{4mm}\begin{tikzpicture}[vertex/.style={circle, draw, fill=white, inner sep=2pt}]
@@ -63,14 +63,14 @@ In this chapter we will discuss this problem. We will first discuss the Kruskal'
 		\end{scope}
 	\end{tikzpicture}
 \end{center}
-The Kruskal's algorithm uses a concept of component to find the minimum spanning tree.
+Kruskal's Algorithm uses a concept of component to find the minimum spanning tree.
 \begin{Definition}{Component}{}
 	In a graph $G=(V,E)$, a \emph{component} is a maximal subgraph $G'=(V',E')$ of $G$ such that \begin{enumerate}[label=(\arabic*)]
 		\item $(V',E')$ is connected.
 		\item $\forall\ v\notin V'$, there is no edge $e\in E$ such that $e$ connects $v$ to any vertex in $V'$.
 	\end{enumerate}
 \end{Definition}
-In Kruskal's algorithm we maintain a set of components each of them is a tree so basically we maintain a forest. And we find a safe edge which is always the least weight edge in the graph that connects two distinct components and adds that edge to the collection of edges in the forest and update the components.
+In Kruskal's Algorithm we maintain a set of components each of them is a tree so basically we maintain a forest. And we find a safe edge which is always the least weight edge in the graph that connects two distinct components and adds that edge to the collection of edges in the forest and update the components.
 
 So the algorithm first sorts the edges in non-decreasing order of their weights. Then it initializes a forest $F$ with all the vertices in the graph and no edges. Then it iterates through the sorted edges and checks if the edge connects two distinct components. If it does, then it adds the edge to the forest and merges the two components. The algorithm stops when we have $n-1$ edges in the forest.
 \begin{algorithm}[htbp]
@@ -97,14 +97,14 @@ We have shown in \lmref{graphic-matroid} that the set of collection of acyclic s
 
 Now in the algorithm the checking of $T\cup \{e_i\}$ is acyclic can be done by checking if both the end points are in same component or not. And if they are not then we need to combine those to components. But there comes a question:
 \begin{question}{}{}
-	What it means to give a component?
+	What does it mean to give a component?
 \end{question}
 We will use some vertex to represent the component. We keep a pointer $v.\emph{parent}$ for each vertex which points to representative of component $v$ is in. Hence, we need a data structure that can do the following two operations efficiently:
 \begin{itemize}[label=$\bullet$, itemsep=0.2em]
 	\item \textsc{Find}$(u)$: Returns the component $u$ is in.
 	\item \textsc{Union}$(u,v)$: Merges the components of $u$ and $v$ into a single component.
 \end{itemize}
-So we can use the updated algorithm to implement the Kruskal's algorithm  using proper data structure:
+So we can use the updated algorithm to implement Kruskal's Algorithm  using proper data structure:
 \begin{algorithm}[htbp]
 	\SetKwComment{Comment}{// }{}
 	\caption{\textsc{Kruskal's Algorithm}}
@@ -126,7 +126,7 @@ So we can use the updated algorithm to implement the Kruskal's algorithm  using 
 		}
 	}
 \end{algorithm}
-The Kruskal's Algorithm calls $m$ times the \textsc{Find} operation and $n$ times the \textsc{Union} operation.
+Kruskal's Algorithm calls $m$ times the \textsc{Find} operation and $n$ times the \textsc{Union} operation.
 \section{Data Structure 1: Linear Array}
 We create an $n$ length array $A$ which hold the parent pointer of each vertex. Initially for all vertices $A[v]=v$. So \textsc{Array-Find}$(u)$ will just return $A[u]$. Hence, \textsc{Find} takes $O(1)$ time. For \textsc{Union}$(u,v)$ we use the following:
 \begin{algorithm}[htbp]
@@ -140,9 +140,9 @@ We create an $n$ length array $A$ which hold the parent pointer of each vertex. 
 	}
 	}
 \end{algorithm}
-Therefore, \textsc{Array-Union}$(u,v)$ takes $O(n)$ time. Hence, the time complexity of the Kruskal's algorithm using this data structure is $m\cdot O(1)+n\cdot O(n)=O(m+n^2)=O(n^2)$.
+Therefore, \textsc{Array-Union}$(u,v)$ takes $O(n)$ time. Hence, the time complexity of Kruskal's Algorithm using this data structure is $m\cdot O(1)+n\cdot O(n)=O(m+n^2)=O(n^2)$.
 \section{Data Structure 2: Left Child Right Siblings Tree}
-Using an array is not efficient enough.  One place we can optimize is if given the components is there a faster way to get the vertices in the component?  We can use the following tricks to optimize:
+Using an array is not efficient enough.  One place we can optimize is the following: given the components, is there a faster way to get the vertices in a component?  We can use the following tricks to optimize:
 \begin{enumerate}
 	\item For every representative of a component, store pointers to all vertices in that component.
 	\item Change representative for the smaller component while doing \textsc{Union}$(u,v)$.
@@ -203,7 +203,7 @@ So now every representative of a component we point to one vertex which is also 
 			\draw[-{Latex[length=1mm]}] (33) -- (34);
 		\end{scope}
 	\end{tikzpicture}
-	\captionof{figure}{Left Child Right Sibling}
+	\captionof{figure}{Left Child Right Siblings Tree}
 \end{center}
 We can also store a variable to store the number of vertices in the component so that we can use it to compare the size of two components and then update for the smaller one. Therefore, the data structure now stores:
 \begin{itemize}
@@ -213,7 +213,7 @@ We can also store a variable to store the number of vertices in the component so
 	\item $v.\emph{right}$ for the immediate right sibling of $v$ for all vertices in a component which are not  representatives of the components.
 \end{itemize}\parinf
 
-This data structure is called Left Child Right Sibling. So in this data structure the \textsc{LCRS-Find}$(u)$ just returns the value of $u.\emph{parent}$. Hence, \textsc{LCRS-Find} takes $O(1)$ time.
+This data structure is called Left Child Right Siblings Tree. So in this data structure the \textsc{LCRS-Find}$(u)$ just returns the value of $u.\emph{parent}$. Hence, \textsc{LCRS-Find} takes $O(1)$ time.
 \subsection{\textsc{LCRS-Union} Function}
 For the \textsc{LCRS-Union} function we do the following
 \begin{algorithm}[htbp]
@@ -228,7 +228,7 @@ For the \textsc{LCRS-Union} function we do the following
 		\ElseIf{$up.\emph{size}\leq vp.\emph{size}$}{
 			$up.\emph{right}\longleftarrow u$\;
 			$x\longleftarrow up$\;
-			\While{$x.\emph{right}==None$}{
+			\While{$x.\emph{right}\neq None$}{
 				$x.\emph{parent}\longleftarrow vp$, $x\longleftarrow x.\emph{right}$
 			}
 			$x.\emph{right}\longleftarrow vp.\emph{left}$, $vp.\emph{left}\longleftarrow up.\emph{left}$\;
@@ -238,7 +238,7 @@ For the \textsc{LCRS-Union} function we do the following
 		\Else{
 			$vp.\emph{right}\longleftarrow v$\;
 			$x\longleftarrow vp$\;
-			\While{$x.\emph{right}==None$}{
+			\While{$x.\emph{right}\neq None$}{
 				$x.\emph{parent}\longleftarrow up$, $x\longleftarrow x.\emph{right}$
 			}
 			$x.\emph{right}\longleftarrow up.\emph{left}$, $up.\emph{left}\longleftarrow vp.\emph{left}$\;
@@ -409,7 +409,7 @@ This way we can unite two components and update the corresponding component repr
 
 Now since there are $n$ vertices at most $O(n\log n)$ times change of \emph{parent} for any vertex happens. Now change of \emph{parent} for any vertex happens only in \textsc{LCRS-Union} function. Total time taken by all the \textsc{LCRS-Union} operations is $O(n\log n)$ time. Since \textsc{LCRS-Union} was called $n$ times the amortized cost of \textsc{LCRS-Union} is $O(\log n)$.
 \subsection{Time Complexity Analysis of Kruskal}
-We have shown above that \textsc{LCRS-Find} takes $O(1)$ time and amortized cost of \textsc{LCRS-Union} is $O(\log n)$. Since \textsc{LCRS-Find} is called $m$ times and \textsc{LCRS-Union} is called $n$ times the total run time of Kruskal's Algorithm using the Left Child Right Sibling data structure is $O(m+n\log n)$.
+We have shown above that \textsc{LCRS-Find} takes $O(1)$ time and amortized cost of \textsc{LCRS-Union} is $O(\log n)$. Since \textsc{LCRS-Find} is called $m$ times and \textsc{LCRS-Union} is called $n$ times the total run time of Kruskal's Algorithm using the Left Child Right Siblings Tree data structure is $O(m+n\log n)$.
 \section{Data Structure 3: Union Find}
 We will now give up on the idea of height $1$ trees to optimize more. Representative of a component is still vertex at root, but we will do the following: changes:
 \begin{itemize}
@@ -420,7 +420,7 @@ We will now give up on the idea of height $1$ trees to optimize more. Representa
 \end{itemize}
 To implement this data structure we will use a tree for each component and every node has a \emph{parent} pointer. And there we will use the \textsc{Find} and \textsc{Union} operations.
 
-Our goal is to run Kruskal's algorithm in almost $O(n+m)$ time. More precisely $O((n+m)\log^* n)$ time where $\log ^*n$ is the number of times we need to compose $\log $ on $n$ to get $1$.
+Our goal is to run Kruskal's Algorithm in almost $O(n+m)$ time. More precisely $O((n+m)\log^* n)$ time where $\log ^*n$ is the number of times we need to compose $\log $ on $n$ to get $1$.
 \subsection{\textsc{Find} Operation}
 The \textsc{Find} operation does something called path compression i.e. for any vertex $v\in V$, if \textsc{Find}$(v)$ is called then it starts from $v$ changes it's parent to the root of the component $v$ is in, and then it moves to its parent and changes his parent to be the root and move to his parent and keep on doing like that till it reaches the root. In other words in path from the root to $v$, for every vertex in that path the \textsc{Find} operation changes the \emph{parent} pointer to the root.
 \begin{center}
@@ -587,7 +587,7 @@ Hence any vertex $v$ appears small at most $\emph{Tower}(i)$ times over the cour
 	The number of internal jumps performed, inside the $i^{th}$ block, during the lifetime of \prb{Union-Find} data structure is $O(n)$.
 \end{lemma}
 \begin{proof}
-	A vertex $v$ in the $i^{th}$ block can have at most $|\emph{Block}(i)|$ internal jumps, before all jumps through $v$ are jumps between block by \lemref{th:number-of-nodes}. There are at most $\frac{n}{\emph{Tower}(i)}$ vertices with ranks in $i^{th}$ block through out the algorithm execution by \lemref{th:nodes-in-block}. Thus, the total number of internal jumps is $|\emph{Block}(i)|\cdot\frac{n}{\emph{Tower}(i)}\leq \emph{Tower}(i)\cdot \frac{n}{\emph{Tower}(i)}=n$. Hence there are at most $O(n)$ many internal jumps.
+	A vertex $v$ in the $i^{th}$ block can have at most $|\emph{Block}(i)|$ internal jumps, before all jumps through $v$ are jumps between block by \corref{number-of-nodes}. There are at most $\frac{n}{\emph{Tower}(i)}$ vertices with ranks in $i^{th}$ block through out the algorithm execution by \lmref{nodes-in-block}. Thus, the total number of internal jumps is $|\emph{Block}(i)|\cdot\frac{n}{\emph{Tower}(i)}\leq \emph{Tower}(i)\cdot \frac{n}{\emph{Tower}(i)}=n$. Hence there are at most $O(n)$ many internal jumps.
 \end{proof}
 
 \begin{Theorem}{}{}
@@ -601,5 +601,5 @@ Hence over the course of all \textsc{Find} operations the total number of small 
 	The overall time spent on $m$ \prb{Find} operations, throughout the lifetime of a Union-Find data structure defined over $n$ elements is $O((n+m)\log^*n)$.
 \end{Theorem}
 \begin{proof}
-	With $m$ many \textsc{Find} operations the total number of small vertices encountered is $O(n\log^*n)$ as we proved earlier. And the total number of large vertices encountered is $O(m\log ^*n)$ since each \textsc{Find} can encounter $O(\log^*n)$ many large vertices by \lemref{th:block-change}. Hence total taken is $O((m+n)\log^*n)$.
+	With $m$ many \textsc{Find} operations the total number of small vertices encountered is $O(n\log^*n)$ as we proved earlier. And the total number of large vertices encountered is $O(m\log ^*n)$ since each \textsc{Find} can encounter $O(\log^*n)$ many large vertices by \lmref{block-change}. Hence total taken is $O((m+n)\log^*n)$.
 \end{proof}
