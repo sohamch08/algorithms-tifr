@@ -55,7 +55,7 @@ Suppose we were given $A(x)$ and $B(x)$ evaluated at $2n-1$ distinct points $x_0
 \begin{question}{}{}
 	Suppose there is only one point, $x_0$. Can we evaluate an $n-1$ degree polynomial $A(x)=\sum\limits_{i=0}^{n-1}a_ix^i$ at $x_0$ efficiently?
 \end{question}
-We can rewrite $A(x)$ as $$A(x)=a_0+x(a_1+x(a_2+x(a_3+\cdots (a_{n-1}+x(a_n))\cdots )))$$In this representation it is clear that we have to do $n$ additions and $n$ multiplications to find $A(x_0)$. Hence, we can evaluate an $n-1$ degree polynomial at a point in $O(n)$ time
+We can rewrite $A(x)$ as $$A(x)=a_0+x(a_1+x(a_2+x(a_3+\cdots (a_{n-1}+x(a_n))\cdots )))$$In this representation it is clear that we have to do $n$ additions and $n$ multiplications to find $A(x_0)$. Hence, we can evaluate an $n-1$ degree polynomial at a point in $O(n)$ time.
 
 
 But we have $O(n)$ points. And if each point takes $O(n)$ time to find the evaluation of the polynomial then again it will take total $O(n^2)$ time. We are back to square one. So instead we will evaluate the polynomial in some special points, and we will evaluate in all of them in $O(n\log n)$ time. So now the problem we will discuss now is to find some special $n$ points where we can evaluate an $n-1$-degree polynomial in $O(n\log n)$ time.
@@ -91,7 +91,7 @@ Since $A_0$ and $A_1$ have degree $\frac{n}2-1$ we can use recursion. Hence, the
 	\For{$k=0$ to $\frac{n}{2}-1$}{
 
 	$Y[k]\longleftarrow Y^0[k]+\om_n^kY^1[k]$\Comment*{$	A\lt(\om_n^k\rt)=A_0\lt(\om_{\frac{n}2}^{k}\rt)+\om_n^kA_1\lt(\om_{\frac{n}2}^{k}\rt)$}
-	$Y\lt[k+\frac{n}{2}\rt]\longleftarrow Y^0[k]-\om_n^{\frac{n}2+k}Y^1[k]$\Comment*{$	A\lt(-\om_n^k\rt)=A_0\lt(\om_{\frac{n}2}^{k}\rt)-\om_n^kA^1\lt(\om_{\frac{n}2}^{k}\rt)$}
+	$Y\lt[k+\frac{n}{2}\rt]\longleftarrow Y^0[k]-\om_n^{k}Y^1[k]$\Comment*{$	A\lt(-\om_n^k\rt)=A_0\lt(\om_{\frac{n}2}^{k}\rt)-\om_n^kA_1\lt(\om_{\frac{n}2}^{k}\rt)$}
 	}
 	\Return{Y}
 	}
@@ -109,12 +109,12 @@ Now Vandermonde matrix is invertible since all the $n^{th}$ roots are distinct. 
 	$\lt(V^{-1}\rt)_{j,k}=\frac1n\om_n^{-jk}$ for all $0\leq j,k\leq n-1$
 \end{lemma}
 \begin{proof}
-	Consider the matrix $n\times n$ matrix $T$ such that $(T)_{j,k}=\frac1n\om_n^{-jk}$. Now we will show $VT=I$ This will confirm that $V^{-1}=T$. Now $$\sum_{k=0}^{n-1} (V)_{i,j}\, (T)_{j,k}=\sum_{k=0}^{n-1} \om^{ij}_n\times \frac1n\om_n^{-jk}=\frac1n\sum_{k=0}^{n-1}\lt(\om^{i-k}_n\rt)^j=\begin{cases}
-			\dfrac1n\dps{\sum\limits_{k=0}^{n-1}}1=1 & \text{when $i=k$} \\[5mm] \dfrac1n \dfrac{1-\om^n_n}{1-\om} =0 & \text{when $i\neq k$}
-		\end{cases} $$Hence in $VT$ there are $1'$s on the diagonal and rest of the locations are $0$. Hence, $VT=I$. So $V^{-1}=T$.
+	Consider the matrix $n\times n$ matrix $T$ such that $(T)_{j,k}=\frac1n\om_n^{-jk}$. Now we will show $VT=I$ This will confirm that $V^{-1}=T$. Now $$\sum_{j=0}^{n-1} (V)_{i,j}\, (T)_{j,k}=\sum_{j=0}^{n-1} \om^{ij}_n\times \frac1n\om_n^{-jk}=\frac1n\sum_{j=0}^{n-1}\lt(\om^{i-k}_n\rt)^j=\begin{cases}
+			\dfrac1n\dps{\sum\limits_{j=0}^{n-1}}1=1 & \text{when $i=k$} \\[5mm] \dfrac1n \dfrac{1-\lt(\om^{i-k}_n\rt)^n}{1-\om^{i-k}_n} =0 & \text{when $i\neq k$}
+		\end{cases} $$Hence in $VT$ there are $1$'s on the diagonal and rest of the locations are $0$. Hence, $VT=I$. So $V^{-1}=T$.
 \end{proof}
 Hence, we can see the inverse of the Vandermonde matrix is also a Vandermonde matrix with a scaling factor. We will denote $y_i=C\lt(\om_n^{i}\rt)$ for $i\in\llbracket n-1\rrbracket$ since these values are given to us somehow, and we have to find the corresponding polynomial. Therefore, we have $$\underbrace{\mat{c_0\\ c_1\\ c_2\\ \vdots \\ c_{n-1}}}_{C}=\frac1n\underbrace{\mat{1 & 1 & 1& \cdots & 1\\  1 & \om^{-1}_n & \om ^{-1\cdot 2}& \cdots & \om^{-1\cdot (n-1)}\\ 1 & \om^{-2}_n & \om ^{-2\cdot 2}& \cdots & \om^{-2\cdot (n-1)}\\ \vdots & \vdots & \vdots & \ddots & \vdots\\ 1 & \om^{-(n-1)}_n & \om ^{-(n-1)\cdot 2}& \cdots & \om^{-(n-1)\cdot (n-1)}}}_{V^{-1}}\underbrace{\mat{y_0\\ y_1\\ y_2\\ \vdots\\ y_{n-1}}}_{Y}$$
 \begin{observation*}
 	$nc_j=y_0+y_1\om_n^{-j}+y_2\om_n^{-2j}+\cdots+y_{n-1}\om_n^{-(n-1)j}$ for all $j\in\llbracket n-1\rrbracket$.
 \end{observation*}
-We can also see this situation as we have the polynomial $Y(x)=y_0+y_1x+y_2x^2+\cdots +y_{n-1}x^{n-1}$ and $c_j$ is just $Y(x)$ evaluated as $\om^{-j}_n=\om_n^{n-j}$ multiplied by $n$. Hence, we just re-index the $n^{th}$ roots of unity and evaluate $Y$ $n^{th}$ roots of unity in $O(n\log n)$ time using the algorithm described in \autoref{fft}
+We can also see this situation as we have the polynomial $Y(x)=y_0+y_1x+y_2x^2+\cdots +y_{n-1}x^{n-1}$ and $c_j$ is just $Y(x)$ evaluated at $\om^{-j}_n=\om_n^{n-j}$ multiplied by $n$. Hence, we just re-index the $n^{th}$ roots of unity and evaluate $Y$ $n^{th}$ roots of unity in $O(n\log n)$ time using the algorithm described in \autoref{fft}
