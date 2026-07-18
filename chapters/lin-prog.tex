@@ -1,4 +1,5 @@
 \chapter{Linear Programming}
+This chapter draws on \cite{Erickson_2019_LinearProgramming_NOTES}.
 \section{Introduction}
 \dfn{Linear Program}{A linear programming problem asks for a vector $x\in \bbR^d$ that maximizes or minimizes a given linear function, among all vectors $x$ that satisfy given set of linear inequalities.}
 
@@ -9,7 +10,7 @@ The general form of a maximization linear programming problem is the following: 
 	\addConstraint{ a_i^Tx= b_i}{\quad\forall\ i\in\{p+1,\dots, p+q\}}
 	\addConstraint{ a_i^Tx\geq b_i}{\quad\forall\ i\in\{p+q+1,\dots,m\}}
 	\addConstraint{x_j\geq 0}{\quad\forall j\in [k]}
-	\addConstraint{x_j\leq 0}{\quad\forall j\in [\{k+1,\dots, k+l\}\quad \text{(Some $x_j$'s are free)}}
+	\addConstraint{x_j\leq 0}{\quad\forall j\in \{k+1,\dots, k+l\}\quad \text{(Some $x_j$'s are free)}}
 \end{maxi*}
 
 The similar goes for minimization linear programming problem. For maximization problem we can always  write the LP in the form 
@@ -45,9 +46,9 @@ What we can do is the following: \begin{itemize}
 \end{Definition}Feasible region of a LP has a particularly nice geometric structure. Before that we will first introduce some geometric terminologies used in the linear programming context: 
 \dfn{Hyperplane, Polyhedron, Polytope}{\begin{itemize}
 		\item \textbf{Line}: The set $\{x+\lm d, \lm\in \bbR\}$ is line for any $x,d\in\bbR^n$.
-		\item \textbf{Hyperplane}: The set  $\{x\in \bbR^n\colon a^x=b\}$ is a hyperplane for any $a\in \bbR^n$ and $b\in \bbR$.
-		\item \textbf{Hyperspace}: The set  $\{x\in \bbR^n\colon a^x\leq b\}$ is a hyperspace or half-space for any $a\in \bbR^n$ and $b\in \bbR$.
-		\item \textbf{Polyhedron}: A polyhedron is the intersection of a finite set of half-spaces i.e. the set $\{x\in\bbR^n\colon Ax\leq b\}$ for any $A\in\bbR^{n\times m}$, $b\in \bbR^m$. 
+		\item \textbf{Hyperplane}: The set  $\{x\in \bbR^n\colon a^Tx=b\}$ is a hyperplane for any $a\in \bbR^n$ and $b\in \bbR$.
+		\item \textbf{Hyperspace}: The set  $\{x\in \bbR^n\colon a^Tx\leq b\}$ is a hyperspace or half-space for any $a\in \bbR^n$ and $b\in \bbR$.
+		\item \textbf{Polyhedron}: A polyhedron is the intersection of a finite set of half-spaces i.e. the set $\{x\in\bbR^n\colon Ax\leq b\}$ for any $A\in\bbR^{m\times n}$, $b\in \bbR^m$.
 		\item \textbf{Polytope}: A bounded polyhedron is called a polytope.
 \end{itemize}} Now it is not hard to verify that any polyhedron is a convex set i.e. if a polyhedron contains two points  then it contains the entire line segment joining those two points.
 \begin{lemma}{}{}
@@ -73,7 +74,7 @@ Hence the feasible region of a LP creates a polyhedron in $\bbR^n$. And $c^Tx$ i
 		{}{c^Tx}{}{}
 		\addConstraint{Ax\geq b}
 		\addConstraint{x\geq 0}
-	\end{mini*}Let $P$ is the polyhedron $\{x\in\bbR^n\colon Ax\leq b, x\geq0\}$ . Suppose $P$ is non-empty and has at least one basic feasible solution  then either the optimal value is $-\infty$ or there is an optimal basic feasible solution. 
+	\end{mini*}Let $P$ be the polyhedron $\{x\in\bbR^n\colon Ax\geq b, x\geq0\}$ . Suppose $P$ is non-empty and has at least one basic feasible solution  then either the optimal value is $-\infty$ or there is an optimal basic feasible solution. 
 \end{Theorem}
 
 \begin{Theorem}{}{}
@@ -97,7 +98,7 @@ With this geometry in hand, we can easily picture two pathological cases where a
 		\item \textbf{Maximum $s-t$ Flow:} Given directed graph $G=(V,E)$ with vertices $s,t$ and capacity $c_e$ on edges. Say variable $x_e$ for each edge and equal to flow on that edge. Then the LP of this problem:
 				\begin{maxi*}
 			{}{\sum\limits_{e\in \textit{out}(s)}x_e}{}{}
-			\addConstraint{}{\sum\limits_{e\in\textit{in}(v)}x_e-\sum\limits_{c\in\textit{out}(v)}x_e=0}{\quad \forall \ v\in V, v\neq s,t}
+			\addConstraint{}{\sum\limits_{e\in\textit{in}(v)}x_e-\sum\limits_{e\in\textit{out}(v)}x_e=0}{\quad \forall \ v\in V, v\neq s,t}
 			\addConstraint{}{c_e\geq x_e\geq 0}{\quad \forall\ e\in E}
 		\end{maxi*}
 	\end{itemize}
@@ -118,7 +119,7 @@ We want $x_e\in \{0,1\}$ i.e. we want to have integral solution for this LP
 \begin{question}{}{}
 	LPs can give fractional solutions. When is solution integral?
 \end{question}
-Sufficient Condition: Every basic feasible solution of the feasible polytope is integral i.e. $x^*$ is basic feasible solution $\implies x^*\in \bbZ^n$. If all basic feasible solution are integral then for all $I\subseteq [m]$ with $|I|=n$, $A_I^{-1}b_I$ is integral. Let $x=A_I^{-1}b_I$ Then $j^{th}$ component $x_j=\frac{|A_I^j|}{|A|}$ (Cramer's Rule).
+Sufficient Condition: Every basic feasible solution of the feasible polytope is integral i.e. $x^*$ is basic feasible solution $\implies x^*\in \bbZ^n$. If all basic feasible solutions are integral then for all $I\subseteq [m]$ with $|I|=n$, $A_I^{-1}b_I$ is integral. Let $x=A_I^{-1}b_I$ Then $j^{th}$ component $x_j=\frac{|A_I^j|}{|A|}$ (Cramer's Rule).
 \subsection{Totally Unimodular Matrix}
 \begin{Definition}{Totally Unimodular Matrix (TUM)}{}
 	A matrix $A\in \{0,1,-1\}^{m\times n}$ is totally unimodular (TU) if every square submatrix of $A$ has determinant $-1,0,1$.
@@ -177,13 +178,13 @@ Now using this theorem we will show that the polytope for bipartite maximum matc
 \end{proof}
 
 \section{Duality}
-Suppose we have the following LP:
+This section draws on \cite{Trevisan_2011_LPDuality_NOTES} and Chapter 4 of \cite{bertsimas1997introduction}. Suppose we have the following LP:
 \begin{mini*}
 {}{x_1+2x_2}{}{}
 \addConstraint{x_1-x_2}{}{\geq 3}
 \addConstraint{2x_1+x_2}{}{\geq 1}
 \addConstraint{x_1,x_2}{}{\geq 0}
-\end{mini*}Suppose we want to have a lower bount on the optimal solution of the LP. Then we will try to find a linear combination of the constriants such that in the LHS we obtain some thing which is at most the objective function and on the RHS we get the lower bound. So let we multiply the first constraint with $y_1$, second with $y_2$. For now $y_1,y_2$ are unknowns. Then we have the following:\begin{align*}
+\end{mini*}Suppose we want to have a lower bound on the optimal solution of the LP. Then we will try to find a linear combination of the constraints such that in the LHS we obtain some thing which is at most the objective function and on the RHS we get the lower bound. So let we multiply the first constraint with $y_1$, second with $y_2$. For now $y_1,y_2$ are unknowns. Then we have the following:\begin{align*}
 	x_1+2x_2 & \geq (y_1+2y_2)x_1+(-y_1+y_2)x_2\\
 	& = y_1(x_1-x_2)+y_2(2x_1+x_2)\geq 3y_1+y_2
 \end{align*}
@@ -255,7 +256,7 @@ If the primal LP is in canonical form then we have the following:
 	\end{maxi*}This is LP is exactly the primal LP. Hence the dual of dual LP is the primal LP.
 \end{proof-of-lemma}
 
-But if the primal LP is not in the canonical form then we have two options: either we can convert the primal to the canonical form and the dualize it or we can directly dualize the primal LP. The following method gives us a way to dualize the primal LP without converting it tot the canonical form.
+But if the primal LP is not in the canonical form then we have two options: either we can convert the primal to the canonical form and then dualize it or we can directly dualize the primal LP. The following method gives us a way to dualize the primal LP without converting it to the canonical form.
 
 \begin{center}
 	\begin{minipage}{0.45\textwidth}
@@ -328,13 +329,13 @@ There is also a relaxed version of the complementary slackness theorem, \thmref{
 So here using LP-duality we give another proof of \hyperref[th:maxflowmincut]{Max-Flow Min-Cut Theorem}. The LP for maximum flow is given by:
 \begin{maxi*}
 	{}{\sum\limits_{e\in \textit{out}(s)}x_e}{}{}
-	\addConstraint{\sum\limits_{e\in\textit{in}(v)}x_e-\sum\limits_{c\in\textit{out}(v)}x_e}{=0}{\quad \forall \ v\in V, v\neq s,t}
+	\addConstraint{\sum\limits_{e\in\textit{in}(v)}x_e-\sum\limits_{e\in\textit{out}(v)}x_e}{=0}{\quad \forall \ v\in V, v\neq s,t}
 	\addConstraint{c_e}{\geq x_e}{\quad \forall\ e\in E}
 	\addConstraint{x_e}{\geq 0}{\quad \forall\ e\in E}
 \end{maxi*}We can convert this LP by adding  edges of $in(s)$ and giving them capacity $0$. So we have the modified LP: 
 \begin{maxi*}
 	{}{\sum\limits_{e\in \textit{out}(s)}x_e-\sum\limits_{e\in \textit{in}(s)}x_e}{}{}
-	\addConstraint{\sum\limits_{e\in\textit{in}(v)}x_e-\sum\limits_{c\in\textit{out}(v)}x_e}{=0}{\quad \forall \ v\in V, v\neq s,t}
+	\addConstraint{\sum\limits_{e\in\textit{in}(v)}x_e-\sum\limits_{e\in\textit{out}(v)}x_e}{=0}{\quad \forall \ v\in V, v\neq s,t}
 	\addConstraint{c_e}{\geq x_e}{\quad \forall\ e\in E}
 	\addConstraint{x_e}{\geq 0}{\quad \forall\ e\in E}
 \end{maxi*}For the first constraint we have the variables $\alpha_v$ and for the second constrain we have the variables $\beta_e$. So the dual of this LP is given by:\begin{mini*}
@@ -345,7 +346,7 @@ So here using LP-duality we give another proof of \hyperref[th:maxflowmincut]{Ma
 \end{mini*}Now  we can add $\alpha_s=1$ and $\alpha_t=0$ to the dual LP and obtain the modified dual LP:
 \begin{mini*}
 	{}{\sum_{e\in E}c_e\beta_e}{}{}
-	\addConstraint{\beta_e}{\geq \alpha_u-\alpha_v+}{\quad \forall\ e=(u,v)\in E, u,v\notin \{s,t\} }
+	\addConstraint{\beta_e}{\geq \alpha_u-\alpha_v}{\quad \forall\ e=(u,v)\in E, u,v\notin \{s,t\} }
 	\addConstraint{\alpha_v}{\geq 0}{\quad \forall\ v\in V, v\neq s,t}
 	\addConstraint{\beta_e}{\geq 0}{\quad \forall\ e\in E}
 	\addConstraint{\alpha_s}{=1}{}
@@ -358,7 +359,7 @@ The maximum bipartite matching problem is given by the following LP:
 	{}{\sum\limits_{e\in E}x_e}{}{}
 	\addConstraint{}{ \sum\limits_{e\text{ incident on }v}{x_e\leq 1}}{\quad \forall \ v\in V}
 	\addConstraint{}{x_e\geq 0}{\quad \forall\ e\in E}
-\end{maxi*}The dual of the LP si given by \begin{mini*}
+\end{maxi*}The dual of the LP is given by \begin{mini*}
 	{}{\sum\limits_{v\in V}y_v}{}{}
 	\addConstraint{y_u+y_v}{\geq 1}{\quad \forall \ (u,v)\in E}
 	\addConstraint{y_v}{\geq 0}{\quad \forall \ v\in V}
@@ -379,4 +380,4 @@ Then we have the following lemma:
 \begin{proof}
 	For every edge $e=(u,v)$ we have $y_u+y_v\geq 1$. So either $y_u\geq 1$ or $y_v\geq 1$ as $y$ is integral. Hence either $u\in C$ or $v\in C$. Hence every edge is covered by $C$ and hence $C$ is a vertex cover.
 \end{proof}
-\nt{In general graphs computing a minimum sized vertex cover in $\mathsf{NP}$-hard. But since for bipartite graph  the polytope is integral we can compute minimum weight vertex cover in polynomial time.}
+\nt{In general graphs computing a minimum sized vertex cover is $\mathsf{NP}$-hard. But since for bipartite graph  the polytope is integral we can compute minimum weight vertex cover in polynomial time.}
