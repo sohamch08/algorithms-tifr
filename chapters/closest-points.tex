@@ -1,13 +1,13 @@
 \chapter{Finding Closest Pair of Points}
 \begin{algoprob}
-	\problemtitle{$\prb{Find Closest}$}
+	\problemtitle{\prb{Find-Closest}}
 	\probleminput{Set $S=\{(x_i,y_i)\mid x_i,y_i\in\bbR, \ \forall\ i\in[n]\}$. We denote $P_i=(x_i,y_i)$.}
 	\problemquestion{Given a set of points, find the closest pair of points in $\bbR^2$, i.e. find $P_i,P_j$ that are at minimum $l_2$ distance i.e. minimize $\sqrt{(x_i-x_j)^2+(y_i-y_j)^2}$.}
 \end{algoprob}
 
 \section{Naive Algorithm}
 
-Now the naive algorithm for this will be checking all pairs of points and take their distance and output the minimum one. There are total $\binom{n }{2}$ possible choices of pairs of points. And calculating the distance of each pair takes $O(1)$ time. So it will take $O(n^2)$ time to find the closest pair of points. \parinf
+Now the naive algorithm for this will be checking all pairs of points and taking their distance and output the minimum one. There are total $\binom{n }{2}$ possible choices of pairs of points. And calculating the distance of each pair takes $O(1)$ time. So it will take $O(n^2)$ time to find the closest pair of points. \parinf
 
 \textbf{Idea:} $\forall\ P_i,P_j\in S$ find distance $d(P_i,P_j)$ and return the minimum. Time taken is $O(n^2)$.
 
@@ -21,7 +21,7 @@ Below we will show a Divide and Conquer algorithm which gives a much faster algo
 	\end{itemize}
 }
 
-\subsection{Divide}  So to divide the problem into two roughly equal parts we need to divide the points into two equal sets. That we can do by sorting the points by their $x-$coordinate. Suppose $S^x$ denote we get the new sorted array or points. And similarly we obtain $S^y$ which denotes the array of points after sorting $S$ by their $y-$coordinate.
+\subsection{Divide}  So to divide the problem into two roughly equal parts we need to divide the points into two equal sets. That we can do by sorting the points by their $x-$coordinate. Suppose $S^x$ denotes the new sorted array of points. And similarly we obtain $S^y$ which denotes the array of points after sorting $S$ by their $y-$coordinate.
 \begin{center}
 	\begin{minipage}{0.6\textwidth}
 		\begin{algorithm}[H]
@@ -127,15 +127,15 @@ Below we will show a Divide and Conquer algorithm which gives a much faster algo
 	\end{minipage}
 \end{center}
 
-\subsection{Conquer} Now we will recursively get the pair of closest points in $S_L$ and $S_R$. Suppose the $(P_1^L,P_2^L)$ are the closest pair of points in $S^L$ and $(P_1^R,P_2^R)$ are the closest pair of points in $S^R$.
+\subsection{Conquer} Now we will recursively get the pair of closest points in $S^L$ and $S^R$. Suppose the $(P_1^L,P_2^L)$ are the closest pair of points in $S^L$ and $(P_1^R,P_2^R)$ are the closest pair of points in $S^R$.
 
 \begin{algorithm}[H]
 	\DontPrintSemicolon
 	\SetKwProg{Fn}{Function}{:}{}
 	\Fn{Conquer}{
-		Solve for $S_L,S^R$.\;
-		$(P_1^L,P_2^L)$ are the closest pair of points in $S_L$.\;
-		$(P_1^R,P_2^R)$ are the closest pair of points in $S_R$.\;
+		Solve for $S^L,S^R$.\;
+		$(P_1^L,P_2^L)$ are the closest pair of points in $S^L$.\;
+		$(P_1^R,P_2^R)$ are the closest pair of points in $S^R$.\;
 		$\delta^L=d(P_1^L,P_2^L)$, $\delta^R=d(P_1^R,P_2^R)$\;
 		$\delta_{min}\longleftarrow \min \{\delta^L,\delta^R\}$
 	}
@@ -312,7 +312,7 @@ We now sort all the points in the $T$ by their decreasing $y-$coordinate. Let $T
 \end{center}
 \subsection{Pseudocode and Time Complexity}
 \begin{assumption*}
-	We will assume for now that for all $P_i.P_j\in S$ we have $x_i\neq x_j$ and $y_i\neq y_j$. Later we will modify the pseudocode to remove this assumption
+	We will assume for now that for all $P_i,P_j\in S$ we have $x_i\neq x_j$ and $y_i\neq y_j$. Later we will modify the pseudocode to remove this assumption
 \end{assumption*}
 \begin{algorithm}
 	\DontPrintSemicolon
@@ -323,7 +323,7 @@ We now sort all the points in the $T$ by their decreasing $y-$coordinate. Let $T
 
 		$S^x\longleftarrow S$ sorted by $x-$coordinate, \hspace{5mm} $S^y\longleftarrow S$ sorted by $y-$coordinate\;
 		$\ovx\longleftarrow \lfloor \frac{n}{2}\rfloor $ highest $x-$coordinate, \hspace{5mm} $\ovy\longleftarrow \lfloor \frac{n}{2}\rfloor $ highest $y-$coordinate\;
-		$S^L\longleftarrow \{P_i\mid x_i<\bar{x},\ \forall\ i\in[n]\}$, \hspace{5mm} $S^R\longleftarrow \{P_i\mid x_i\geq\bar{x},\ \forall\ i\in[n]\}$\;
+		$S^L\longleftarrow \{P_i\mid x_i<\ovx,\ \forall\ i\in[n]\}$, \hspace{5mm} $S^R\longleftarrow \{P_i\mid x_i\geq\ovx,\ \forall\ i\in[n]\}$\;
 		$(P_1^L,P_2^L,\delta^L)\longleftarrow$ \textsc{Find-Closest}($S^L$), \hspace{5mm} $(P_1^R,P_2^R,\delta^R)\longleftarrow$ \textsc{Find-Closest}($S^R$)\;
 		$\delta_{min}\longleftarrow \min\{\delta^L,\delta^R\}$\;
 		\If{$\delta_{min}<\delta^L$}{$P_1\longleftarrow P_1^R$, $P_2\longleftarrow P_2^R$}
@@ -345,9 +345,9 @@ We now sort all the points in the $T$ by their decreasing $y-$coordinate. Let $T
 	\label{find-closest-nlog2n}
 \end{algorithm}
 
-Notice we used the assumption in the line $5$ for finding the medians. So the line 4 takes $O(n\log n)$ times. Lines 5,6 takes $O(n)$ time. Since $\ovx$ is the median, we have  $|S^L|=\lfloor \frac{n}2\rfloor$ and $|S^R|=\lceil \frac{n}{2}\rceil$. Hence $\textsc{Find-Closest}(S^L)$ and $\textsc{Find-Closest}(S^R)$ takes $T\lt(\frac{n}{2}\rt)$ time. Now lines $8-12$ takes constant time. Line 13 takes $O(n)$ time. And line 14 takes $O(n\log n)$ time. Since $U$ has 8 points i.e. constant number of points the lines $16-20$ takes constant time for each $P\in T_y$. Hence the for loop at line 15 takes $O(n)$ time. Hence total time taken $$T(n)=O(n)+O(n\log n)+2T\lt(\frac{n}2\rt)\implies T(n)=O(n\log^2n)$$
+Notice we used the assumption in the line $5$ for finding the medians. So the line 4 takes $O(n\log n)$ time. Lines 5,6 take $O(n)$ time. Since $\ovx$ is the median, we have  $|S^L|=\lfloor \frac{n}2\rfloor$ and $|S^R|=\lceil \frac{n}{2}\rceil$. Hence $\textsc{Find-Closest}(S^L)$ and $\textsc{Find-Closest}(S^R)$ takes $T\lt(\frac{n}{2}\rt)$ time. Now lines $8-12$ take constant time. Line 13 takes $O(n)$ time. And line 14 takes $O(n\log n)$ time. Since $U$ has 8 points i.e. constant number of points the lines $16-20$ take constant time for each $P\in T_y$. Hence the for loop at line 15 takes $O(n)$ time. Hence total time taken $$T(n)=O(n)+O(n\log n)+2T\lt(\frac{n}2\rt)\implies T(n)=O(n\log^2n)$$
 \section{Improved Algorithm for \texorpdfstring{$O(n\log n)$}{O(nlogn)} Runtime}
-Notice once we sort the points by $x-$coordinate and $y-$coordinate we don't need to sort the points anymore. We can just pass the sorted array of points into the arguments for solving the smaller problems. There is another time where we need to sort which is in line 14 of the above algorithm. This we can get actually from $S^y$ without sorting just checking one by one backwards direction if the $x-$coordinate of the points satisfy $|x_i-\ovx|\leq \delta_{min}$. So $$T_y=\textsc{Reverse}(\{P_i\in S^y\mid |x_i-\ovx|\leq \delta_{min}\})$$
+Notice once we sort the points by $x-$coordinate and $y-$coordinate we don't need to sort the points anymore. We can just pass the sorted array of points into the arguments for solving the smaller problems. There is another time where we need to sort which is in line 14 of the above algorithm. This we can get actually from $S^y$ without sorting just checking one by one in the backwards direction if the $x-$coordinate of the points satisfy $|x_i-\ovx|\leq \delta_{min}$. So $$T_y=\textsc{Reverse}(\{P_i\in S^y\mid |x_i-\ovx|\leq \delta_{min}\})$$
 
 So we form a new algorithm which takes the input $S^x$ and $S^y$ and then finds the closest pair of points. Then we will use that subroutine to find closest pair of points in any given set of points.
 
@@ -363,9 +363,9 @@ So we form a new algorithm which takes the input $S^x$ and $S^y$ and then finds 
 
 				$\ovx\longleftarrow \lfloor \frac{n}{2}\rfloor $ highest $x-$coordinate\;
 				$\ovy\longleftarrow \lfloor \frac{n}{2}\rfloor $ highest $y-$coordinate\;
-				$S^L\longleftarrow \{P_i\in S^x\mid x_i<\bar{x},\ \forall\ i\in[n]\}$\;
+				$S^L\longleftarrow \{P_i\in S^x\mid x_i<\ovx,\ \forall\ i\in[n]\}$\;
 				$S^L_y\longleftarrow \{P_i\in S^y\mid x_i<\ovx\}$\;
-				$S^R\longleftarrow \{P_i\in S^x\mid x_i\geq\bar{x},\ \forall\ i\in[n]\}$\;
+				$S^R\longleftarrow \{P_i\in S^x\mid x_i\geq\ovx,\ \forall\ i\in[n]\}$\;
 				$S^R_y\longleftarrow \{P_i\in S^y\mid x_i\geq \ovx\}$\;
 				$(P_1^L,P_2^L,\delta^L)\longleftarrow$ \textsc{Find-Closest-Sorted}($S^L,S^L_y$)\;
 				$(P_1^R,P_2^R,\delta^R)\longleftarrow$ \textsc{Find-Closest-Sorted}($S^R,S^R_y$)\;
